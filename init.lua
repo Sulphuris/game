@@ -1,0 +1,332 @@
+summer = {
+    prim = 11,
+    sec = 3
+};
+
+autumn = {
+    prim = 9,
+    sec = 10,
+}
+
+winter = {
+    prim = 12,
+    sec = 1,
+}
+
+spring = {
+    prim = 14,
+    sec = 2,
+}
+
+themes = {
+    summer, summer, summer, summer,
+    summer, summer, summer, summer,
+
+    summer, summer, summer, summer,
+    summer, summer, summer, summer,
+
+    summer, summer, summer, summer,
+    summer, summer, summer, summer,
+
+    summer, summer, summer, summer,
+    summer, summer, summer, summer,
+}
+
+height = 512
+width = 512
+
+solidbg = 48
+
+left = 0
+up = 1
+right = 2
+down = 3
+
+speach = ""
+speacht = ""
+spfin = nil
+spaft = nil
+
+ID_MAYOR = 1
+ID_SLED = 2
+ID_WOLF1 = 3
+ID_WOLF2 = 4
+ID_RABBIT = 5
+ID_BEAR = 6
+ID_HEDGEHOG = 7
+ID_BEAVER = 8
+ID_REDCLOAK = 9
+ID_HOST = 10
+ID_MENU = 11
+ID_ROCKSLOT = 12
+ID_GOVROCK = 13
+ID_TRIANGLEROCK = 14
+ID_SMARTROCK = 15
+ID_ROCKNEST = 16
+ID_SHROOM = 17
+ID_WATERTREATMENTS = 18
+ID_WATERROCK = 19
+
+speakers = {}
+
+npcas = {}
+
+guide_declared = false
+
+govblocked = false
+slotfilled = false
+hostsatisfied = false
+watertreatmentsoff = false
+
+-- add wolfs
+npcas[5] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 5,
+        talk_sprite = 6,
+        id = ID_WOLF1,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+end
+npcas[6] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = true,
+        talks = false,
+        sprite = 5,
+        talk_sprite = 6,
+        id = ID_WOLF2,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+end
+-- add mayor
+npcas[32] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 32,
+        talk_sprite = 33,
+        id = ID_MAYOR,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+end
+-- rabbit
+npcas[21] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 21,
+        talk_sprite = 22,
+        id = ID_RABBIT,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+end
+-- hedgehog
+npcas[19] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 19,
+        talk_sprite = 20,
+        id = ID_HEDGEHOG,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+end
+
+-- beaver
+npcas[35] = function(x, y)
+    BEAVER = {
+        x = x * 8,
+        y = y * 8,
+        flp = true,
+        talks = false,
+        sprite = 35,
+        talk_sprite = 36,
+        id = ID_BEAVER,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+    return BEAVER
+end
+-- red_cloak
+npcas[16] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 16,
+        talk_sprite = 17,
+        id = ID_REDCLOAK,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+end
+-- host
+npcas[34] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 34,
+        talk_sprite = 34,
+        id = ID_HOST,
+        flippable = false,
+        int = 0 -- interaction count
+    }
+end
+-- rockslot
+npcas[23] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 23,
+        talk_sprite = 23,
+        id = ID_ROCKSLOT,
+        flippable = false,
+        int = 0 -- interaction count
+    }
+end
+
+-- shroom inside the mountain
+npcas[97] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 97,
+        talk_sprite = 97,
+        id = ID_SHROOM,
+        flippable = false,
+        int = 0 -- interaction count
+    }
+end
+npcas[80] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 80,
+        talk_sprite = 80,
+        id = ID_WATERTREATMENTS,
+        flippable = false,
+        int = 0 -- interaction count
+    }
+end
+
+function _init()
+    player = {
+        x = 40, --70 + 40 + 3 * 128,
+        y = 63, --60 + 128*1,
+        flp = false,
+        moving = false,
+        dir = right,
+        rock = false
+    }
+    npcs = {}
+    stoppers = {}
+    doors = {}
+    updates = 0
+    gamestate = 0
+    playerarrived = 0
+
+    sfx(3, 0)
+
+    -- debug
+    lasttx = arrivelim
+    guide_declared = true
+    playerarrived = 1
+    --player.x = 119 * 8
+    --player.y = 4 * 8
+    --player.rock = true
+    -- end debug
+
+    -- cafe doors
+    add(doors, {
+        x = 53 * 8,
+        y = 23 * 8 + 2,
+        dx = 53 * 8,
+        dy = 12 * 8,
+    })
+    add(doors, {
+        dx = 53 * 8,
+        dy = 24 * 8,
+        x = 53 * 8,
+        y = 13 * 8 + 6,
+    })
+
+    -- mountain cave doors
+    add(doors, {
+        x = 103 * 8,
+        y = 5 * 8 + 2,
+        dx = 119 * 8,
+        dy = 4 * 8,
+    })
+    add(doors, {
+        dx = 103 * 8,
+        dy = 6 * 8,
+        x = 119 * 8,
+        y = 3 * 8 + 2,
+    })
+
+    --poke(0x5f34, 2)
+
+
+    for x = 0, width do
+        for y = 0, height do
+            local til = mget(x, y)
+            --mset(x, y, 49)
+            npca = npcas[til]
+            if npca != nil then
+                if til != 80 then
+                 mset(x, y, solidbg)
+                end
+                add(npcs, npca(x, y))
+            end
+        end
+    end
+
+    add(npcs, {
+        x = 54 * 8,
+        y = 11 * 8,
+        flp = false,
+        talks = false,
+        sprite = 77,
+        talk_sprite = 77,
+        id = ID_MENU,
+        flippable = false,
+        int = 0 -- interaction count
+    })
+
+    add(npcs, {
+        x = 91 * 8,
+        y = 27 * 8,
+        flp = false,
+        talks = false,
+        sprite = 48,
+        talk_sprite = 48,
+        id = ID_ROCKNEST,
+        flippable = false,
+        int = 0 -- interaction count
+    })
+end

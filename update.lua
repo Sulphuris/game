@@ -1,0 +1,474 @@
+function _update()
+ if gamestate == 0 then
+  pltctrlbegin()
+ else
+  if playerarrived == 1 then
+   player_ctrl()
+  end
+ end
+
+ if #speach < #speacht then
+  local len = #speach
+  speach ..= speacht[len+1]
+ elseif #speach == #speacht then
+  if spfin != nil then
+   spfin()
+   spfin = nil
+ 	end
+ end
+ updates+=1
+end
+
+teleportation = nil
+teleportation_stage = 0
+
+function teleport_player(d)
+ teleportation = d
+ teleportation_stage = 0
+end
+
+steps = 0
+function player_ctrl()
+ if not guide_declared and steps > 30 then
+  player.moving = false
+  say(BEAVER, dialogueguide)
+  guide_declared = true
+  return
+ end
+ if teleportation != nil then
+  return
+ end
+
+ x = player.x
+ y = player.y
+
+ local mv = false;
+ if speach == "" then
+  if btn(➡️) then
+   player.flp = false
+   player.dir = right
+   if colch(x+1, y) then
+    x += 1
+    mv = true
+   end
+  end
+
+  if btn(⬅️) then
+   player.flp = true
+   player.dir = left
+   if colch(x-1, y) and x > 0 then
+    x -= 1
+    mv = true
+   end
+  end
+
+  if btn(⬇️) then
+   player.dir = down
+   if colch(x, y+1) then
+    y += 1
+    mv = true
+   end
+  end
+
+  if btn(⬆️) then
+   player.dir = up
+   if colch(x, y-1) then
+    y -= 1
+    mv = true
+   end
+  end
+
+  for s in all(stoppers) do
+   if s.x >= x and s.x <= x + 8 and s.y >= y and s.y <= y + 8 then
+    local ret = s.act(s)
+    if ret then
+     x = player.x
+     y = player.y
+     mv = false
+    end
+   end
+  end
+
+  player.x = x
+  player.y = y
+  player.moving = mv
+  if mv then steps += 1 end
+
+  tp = false
+  for d in all(doors) do
+   if d.x >= x and d.x <= x + 8 and d.y >= y and d.y <= y + 8 then
+    teleport_player(d)
+    break
+   end
+  end
+ end
+
+
+ if btnp(🅾️) then
+  if speach == "" then
+   local inct = nil
+   for e in all(npcs) do
+     if player.dir == right then
+      if e.x >= player.x and e.x <= player.x + 12 and e.y >= player.y - 4 and e.y <= player.y + 12 then
+       inct = e
+       break
+      end
+     elseif player.dir == left then
+      if e.x <= player.x and e.x >= player.x - 12 and e.y >= player.y - 4 and e.y <= player.y + 12 then
+       inct = e
+       break
+      end
+     elseif player.dir == up then
+      if e.y <= player.y and e.y >= player.y - 12 and e.x >= player.x - 4 and e.x <= player.x + 12 then
+       inct = e
+       break
+      end
+     elseif player.dir == down then
+      if e.y >= player.y and e.y <= player.y + 12 and e.x >= player.x - 4 and e.x <= player.x + 12 then
+       inct = e
+       break
+      end
+     end
+   end
+   if inct != nil then
+    local e = inct
+    if player.dir == right and e.flippable then
+     e.flp = true
+    elseif player.dir == left and e.flippable then
+     e.flp = false
+    end
+
+    speak_by_e(e)
+    e.int += 1
+    guide_declared = true -- we conveniently don't need a guide anymore
+   end
+  else -- if speach == ""
+   if #speach == #speacht then
+    speach = ""
+    speacht = ""
+    if spaft != nil then
+     spaft()
+     --spaft = nil
+ 	  end
+   else
+    speach = speacht
+   end
+  end
+ end
+end
+
+wolfint = 0
+
+lastanecdot = 0
+
+speakers[ID_MAYOR] = function(e)
+ local dial = dialoguem1
+
+ if e.int > 0 then
+  if player.rock then
+   if e.nevermind != nil then
+   dial = {anecdoterock[#anecdoterock]}
+   else
+    dial = anecdoterock
+   end
+   e.nevermind = true
+  else
+   lastanecdot += 1
+   if lastanecdot > #anecdotes then lastanecdot = 1 end
+   dial = anecdotes[lastanecdot]
+  end
+ end
+
+
+ say(e, dial, function()
+  e.flp = false
+ end)
+end
+
+speakers[ID_SLED] = function(e)
+ local dial = dialoguesled
+
+ say(e, dial)
+end
+
+speakers[ID_WOLF1] = function(e)
+ if govblocked then
+  say(e, dialoguewolfs_postrock, function()
+   e.flp = e.id == ID_WOLF2
+  end)
+  return
+ elseif player.rock then
+  say(e, dialoguewolfs_rock, function()
+   e.flp = e.id == ID_WOLF2
+   player.rock = false
+   govblocked = true
+   add(npcs, {
+    x = 87 * 8 + 5,
+    y = 40 * 8 + 1,
+    flp = false,
+    talks = false,
+    sprite = 43,
+    talk_sprite = 43,
+    id = ID_GOVROCK,
+    flippable = false,
+    int = 0 -- interaction count
+   })
+  end)
+  return
+ end
+ local dial = dialoguewolfs
+
+ if wolfint > 0 then
+  dial = dialoguewolfs2
+ end
+
+ wolfint += 1
+
+ say(e, dial, function()
+  e.flp = e.id == ID_WOLF2
+ end)
+end
+
+speakers[ID_WOLF2] = speakers[ID_WOLF1]
+
+speakers[ID_GOVROCK] = function(e)
+  say(e, dialoguegovrock)
+end
+
+speakers[ID_RABBIT] = function(e)
+ local dial = dialoguerabbit
+
+ if e.int == 1 then
+  dial = dialoguerabbit2
+ end
+ if e.int > 1 then
+  dial = dialoguerabbit3
+ end
+
+ if player.rock then
+  dial = dialoguerabbit_rock
+ end
+
+ say(e, dial, function()
+  e.flp = false
+ end)
+end
+
+speakers[ID_BEAVER] = function(e)
+ local dial = dialoguebeaver
+
+ if player.rock then
+  dial = dialoguebeaver_rock2
+  if e.rint == nil then
+   dial = dialoguebeaver_rock
+   e.rint = true
+  end
+  e.int -= 1
+ end
+
+ say(e, dial, function()
+  e.flp = true
+ end)
+end
+
+inc_materials = false
+
+speakers[ID_HEDGEHOG] = function(e)
+ local dial = dialoguehedgehog
+
+ if player.rock then
+  dial = dialoguehedgehog_rock
+ elseif inc_materials then
+  dial = dialoguehedgehog_postmaterials
+ elseif BEAVER.int > 0 then
+  dial = dialoguehedgehog_postbeaver
+  inc_materials = true
+  say(e, dial, function()
+   say(BEAVER, {"better"}, function()
+    say(e, {"what then?"}, function()
+     say(BEAVER, {"better to not speak about\nit to someone you have an\nincriminating material on."})
+    end)
+   end)
+  end)
+  e.flp = false
+  return
+ end
+
+ say(e, dial, function()
+  e.flp = false
+ end)
+end
+
+speakers[ID_REDCLOAK] = function(e)
+ local dial = dialogueredcloak
+
+ if e.int > 0 then
+  dial = dialogueredcloak2
+ end
+
+ if player.rock then
+  dial = dialogueredcloak_rock
+  e.int -= 1
+ end
+
+ say(e, dial, function()
+  e.flp = false
+ end)
+end
+
+speakers[ID_HOST] = function(e)
+ local dial = dialoguehost
+
+ if hostsatisfied then
+  say(e, dialoguesmartrock)
+  return
+ elseif player.rock then
+  say(e, dialoguehost_rock, function()
+   player.rock = false
+   hostsatisfied = true
+   add(npcs, {
+    x = 59 * 8 + 1,
+    y = 4 * 8,
+    flp = false,
+    talks = false,
+    sprite = 43,
+    talk_sprite = 43,
+    id = ID_SMARTROCK,
+    flippable = false,
+    int = 0 -- interaction count
+   })
+  end)
+  return
+ end
+
+ if e.int == 1 then
+  dial = dialoguehost2
+ end
+ if e.int > 1 then
+  dial = {dialoguehost[1]}
+ end
+
+ say(e, dial)
+end
+
+speakers[ID_SMARTROCK] = function(e)
+ say(e, dialoguesmartrock)
+end
+
+speakers[ID_MENU] = function(e)
+ local dial = dialoguemenu
+ if e.int == 1 then
+  dial = dialoguemenu2
+ end
+ say(e, dial)
+end
+
+speakers[ID_ROCKNEST] = function(e)
+ if e.empty != nil then return end
+
+ if player.rock then
+  player.rock = false
+  local t = mget(91, 27)
+  mset(91, 27, t - 1)
+ else
+  if mget(91, 27) < 41 then say(e, {"what?"}) return end -- that shouldn't be possible but just in case
+  local dial = dialoguerocknest
+  if e.int > 0 then dial = {dialoguerocknest[#dialoguerocknest]} end
+  say(e, dial, function()
+   player.rock = true
+   local t = mget(91, 27)
+   if t == 43 then
+    t = -1
+    e.empty = true
+    add(stoppers, {
+     x = 91 * 8,
+     y = 21 * 8,
+     act = function(e)
+       if player.rock then
+        say(e, dialoguerockstopper)
+        return true
+       end
+      return false
+     end
+    })
+   end
+   mset(91, 27, t + 1)
+  end)
+ end
+end
+
+speakers[ID_ROCKSLOT] = function(e)
+ if slotfilled then
+  say(e, dialoguerslot_postrock)
+  return
+ end
+ if player.rock then
+  say(e, dialoguerslot_rock, function()
+   player.rock = false
+   slotfilled = true
+   add(npcs, {
+    x = e.x + 1,
+    y = e.y - 2,
+    flp = false,
+    talks = false,
+    sprite = 43,
+    talk_sprite = 43,
+    id = ID_TRIANGLEROCK,
+    flippable = false,
+    int = 0 -- interaction count
+   })
+  end)
+  return
+ end
+
+ say(e, dialoguerslot)
+end
+speakers[ID_TRIANGLEROCK] = speakers[ID_ROCKSLOT]
+
+speakers[ID_SHROOM] = function(e)
+ local dial = dialogueshroom
+ if watertreatmentsoff then dial = dialogueshroom2 end
+ say(e, dial)
+end
+
+speakers[ID_WATERTREATMENTS] = function(e)
+ if player.rock then
+  say(e, dialoguewatertreatments, function()
+   player.rock = false
+   watertreatmentsoff = true
+   add(npcs, {
+    x = e.x + 2,
+    y = e.y + 1,
+    flp = false,
+    talks = false,
+    sprite = 43,
+    talk_sprite = 43,
+    id = ID_WATERROCK,
+    flippable = false,
+    int = 0 -- interaction count
+   })
+  end)
+
+ end
+end
+
+function speak_by_e(e)
+ local spf = speakers[e.id]
+ if spf != nil then
+  spf(e)
+ end
+end
+
+-- collision check
+function colch(x, y)
+ local ul = mget(x/8,(y+3)/8)
+ local ur = mget((x+7)/8,(y+3)/8)
+ local dl = mget(x/8,y/8+1)
+ local dr = mget((x+7)/8,y/8+1)
+ ul = fget(ul, 7)
+ ur = fget(ur, 7)
+ dl = fget(dl, 7)
+ dr = fget(dr, 7)
+
+ return not (ul or ur or dl or dr)
+end
