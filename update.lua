@@ -1,22 +1,54 @@
 function _update()
  if gamestate == 0 then
   pltctrlbegin()
- else
+ elseif gamestate == 1 then
   if playerarrived == 1 then
    player_ctrl()
   end
+  update_water_treatments()
+ elseif gamestate == 2 then
+  updatesnowflakes()
  end
 
- if #speach < #speacht then
-  local len = #speach
-  speach ..= speacht[len+1]
- elseif #speach == #speacht then
+
+ if #speech < #speecht then
+  local len = #speech
+  speech ..= speecht[len+1]
+ elseif #speech == #speecht then
   if spfin != nil then
    spfin()
    spfin = nil
  	end
  end
  updates+=1
+end
+
+function update_water_treatments()
+ if watertreatments_stage == 0 then return end
+ if watertreatments_stage >= WT_FIN and updates % 10 == 0 then
+  add(particles, {
+   x = (4 + rnd(7)) * 8,
+   y = (8 + rnd(6)) * 8,
+   col = 6 + rnd(2),
+   rad = 3 + rnd(7)
+  })
+  return
+ end
+ if updates % 50 == 0 then
+ 	watertreatments_stage += 1
+    if watertreatments_stage == 2 then
+     mset(123, 19, 0)
+     mset(124, 19, 0)
+     mset(125, 19, 0)
+     mset(126, 19, 0)
+     mset(124, 20, 0)
+     mset(125, 20, 0)
+     mset(124, 21, 0)
+    end
+    if watertreatments_stage == 6 then
+     mset(123, 28, 80)
+    end
+ end
 end
 
 teleportation = nil
@@ -35,7 +67,7 @@ function player_ctrl()
   guide_declared = true
   return
  end
- if teleportation != nil then
+ if teleportation != nil or (watertreatments_stage > 0 and watertreatments_stage < WT_FIN) then
   return
  end
 
@@ -43,7 +75,7 @@ function player_ctrl()
  y = player.y
 
  local mv = false;
- if speach == "" then
+ if speech == "" then
   if btn(➡️) then
    player.flp = false
    player.dir = right
@@ -105,7 +137,7 @@ function player_ctrl()
 
 
  if btnp(🅾️) then
-  if speach == "" then
+  if speech == "" then
    local inct = nil
    for e in all(npcs) do
      if player.dir == right then
@@ -138,22 +170,27 @@ function player_ctrl()
      e.flp = false
     end
 
+   player.moving = false
     speak_by_e(e)
     e.int += 1
     guide_declared = true -- we conveniently don't need a guide anymore
    end
-  else -- if speach == ""
-   if #speach == #speacht then
-    speach = ""
-    speacht = ""
-    if spaft != nil then
-     spaft()
-     --spaft = nil
- 	  end
-   else
-    speach = speacht
-   end
+  else -- if speech == ""
+   speech_press_c()
   end
+ end
+end
+
+function speech_press_c()
+ if #speech == #speecht then
+  speech = ""
+  speecht = ""
+  if spaft != nil then
+  spaft()
+  --spaft = nil
+  end
+ else
+  speech = speecht
  end
 end
 
@@ -376,6 +413,7 @@ speakers[ID_ROCKNEST] = function(e)
   if e.int > 0 then dial = {dialoguerocknest[#dialoguerocknest]} end
   say(e, dial, function()
    player.rock = true
+   specialremovalpending = true
    local t = mget(91, 27)
    if t == 43 then
     t = -1
@@ -436,6 +474,7 @@ speakers[ID_WATERTREATMENTS] = function(e)
   say(e, dialoguewatertreatments, function()
    player.rock = false
    watertreatmentsoff = true
+   watertreatments_stage = 1
    add(npcs, {
     x = e.x + 2,
     y = e.y + 1,

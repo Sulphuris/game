@@ -2,7 +2,7 @@ function say(e, dial, aft, i)
  e.talks = true
  local len = count(dial)
  local i = i or 1
- speacht = dial[i]
+ speecht = dial[i]
  spfin = function()
   e.talks = false
  end
@@ -152,7 +152,7 @@ dialoguehedgehog_postmaterials = {
 }
 
 dialoguehedgehog_rock = {
- "you must be a real athlete to carry it for so long without breaks!",
+ "you must be a real athlete\nto carry it for so long\nwithout breaks!",
  "respect!"
 }
 
@@ -219,4 +219,57 @@ dialogueshroom2 = {
 }
 dialoguewatertreatments = {
  "you turn off water\ntreatments."
+}
+
+-- snowflakes scene
+
+dgrabbit_sf1 = {
+ "khem-khem...",
+ "oh, thou, lunar raven...",
+ "thou, eh...",
+ "thou stars haven't been\nwatered for two months",
+ "and, err... right...",
+ "cover the sky with clouds,\nwater them, give us some\nsnow!",
+ "oh, lunar raven...",
+}
+
+dgbeaver_sf2 = {
+ "no, no, no, it doesn't work\nlike that.",
+ "at least not without a\ntambourine."
+}
+
+dgrabbit_sf3 = {
+ "where am suppose to get a\ntambourine here?"
+}
+
+dghedgehog_ft4 = {
+ "ask santa!"
+}
+
+dgrabbit_sf5 = {
+ "ha-h,-\nby that time i won't need\nit anymore!"
+}
+
+dgrabbit_sf6 = {
+ "...wait what's going on."
+}
+
+dghedgehog_ft7 = {
+ "ohhh it worked!??"
+}
+
+dgbeaver_sf8 = {
+ "this defies logic..."
+}
+
+dgredcloak_sf9 = {
+ "miracle!"
+}
+
+dgredcloak_psf = {
+ "...and it's over."
+}
+
+dghedgehog_psf2 = {
+ "welp."
 }

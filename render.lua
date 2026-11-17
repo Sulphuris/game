@@ -3,24 +3,26 @@ function _draw()
 
 	if gamestate == 0 then
 		drawbegin()
-	else
-		drawmap()
+	elseif gamestate == 1 then
+		drawmap(player.x, player.y)
+	elseif gamestate == 2 then
+		drawmap(71 * 8, 40 * 8)
+		drawsnowflakes()
+	-- snowflakes scene
 	end
 
 
-	if speach != "" then
-		local base_y = 0
-		if (player.y % 128) < 40 then
-			base_y = 128 - 29 - 16
-		end
-		drspeach(base_y)
+	if speech != "" then
+	local base_y = 0
+	if (player.y % 128) < 40 then
+		base_y = 128 - 29 - 16
+	end
+	drspeech(base_y)
 	end
 end
 
 
-function drawmap()
-	local x = player.x
-	local y = player.y
+function drawmap(x, y)
 	local cx = x + 4
 	local cy = y + 4
 	local mx = flr(cx/128)*16
@@ -28,6 +30,11 @@ function drawmap()
 
 
 	local sid = (mx/16) + my/2;
+
+	if sid != 13 and specialremovalpending then
+	mset(84, 29, 0)
+	specialremovalpending = false
+	end
 	local theme = themes[sid+1]
 
 	pal(3, theme.sec)
@@ -43,14 +50,41 @@ function drawmap()
 	end
 	if sid == 7 or sid == 15 then
 		pal(5, 1)
+		if watertreatments_stage == 1 then
+			pal(12, 1)
+		end
+		if watertreatments_stage == 7 then
+			pal(2, 1)
+			pal(8, 2)
+		end
+		if watertreatments_stage == 8 then
+			pal(2, 13)
+			pal(8, 14)
+		end
+		if watertreatments_stage >= 9 then
+			pal(2, 12)
+			pal(8, 6)
+		end
+	--if watertreatments_stage >= 10 then
+	--	pal(2, 6)
+	--	pal(8, 13)
+	--end
 	end
 
-	map(mx, my)
+	local ox = 0
+	local oy = 0
+	if watertreatments_stage > 3 and watertreatments_stage < 6 then
+		ox += rnd(2)
+		oy += rnd(2)
+	end
+	map(mx, my, ox, oy)
 	for tx = 0,15 do
 		for ty = 0,15 do
 			local ax = tx+mx
 			local ay = ty+my
 			local tile = mget(ax, ay)
+			local tx8 = tx*8 + ox
+			local ty8 = ty*8 + oy
 			if fget(tile,6) then
 				local above = mget(ax, ay-1)
 				local l = mget(ax-1, ay)
@@ -62,15 +96,15 @@ function drawmap()
 				-- pset(tx*8+7, ty*8-1, 1)
 				-- llen = 6
 				--end
-				line(tx*8, ty*8,
-					tx*8+7, ty*8, 1)
+				line(tx8, ty8,
+					tx8+7, ty8, 1)
 				if not fget(l, 6) then
-					pset(tx*8, ty*8, 0)
-					pset(tx*8, ty*8+1, 1)
+					pset(tx8, ty8, 0)
+					pset(tx8, ty8+1, 1)
 				end
 				if not fget(r, 6) then
-					pset(tx*8 + 7, ty*8, 0)
-					pset(tx*8 + 7, ty*8+1, 1)
+					pset(tx8 + 7, ty8, 0)
+					pset(tx8 + 7, ty8+1, 1)
 				end
 				end
 			end
@@ -80,16 +114,16 @@ function drawmap()
 				if star_even then
 					cbase = 3
 				end
-				pset(tx*8 + 2 + cbase, ty*8 + 1 + cbase, 9)
-				pset(tx*8 + 1 + cbase, ty*8 + 2 + cbase, 9)
-				pset(tx*8 + 3 + cbase, ty*8 + 2 + cbase, 9)
-				pset(tx*8 + 2 + cbase, ty*8 + 3 + cbase, 9)
+				pset(tx8 + 2 + cbase, ty8 + 1 + cbase, 9)
+				pset(tx8 + 1 + cbase, ty8 + 2 + cbase, 9)
+				pset(tx8 + 3 + cbase, ty8 + 2 + cbase, 9)
+				pset(tx8 + 2 + cbase, ty8 + 3 + cbase, 9)
 			end
 			if tile == 45 and star_even then
-				pset(tx*8 + 2, ty*8, 9)
-				pset(tx*8, ty*8 + 2, 9)
-				pset(tx*8 + 4, ty*8 + 2, 9)
-				pset(tx*8 + 2, ty*8 + 4, 9)
+				pset(tx8 + 2, ty*8, 9)
+				pset(tx8, ty8 + 2, 9)
+				pset(tx8 + 4, ty8 + 2, 9)
+				pset(tx8 + 2, ty8 + 4, 9)
 			end
 		end
 	end
@@ -101,76 +135,132 @@ function drawmap()
 		if e.talk_sprite != nil and e.talks and flr(updates/4) % 2 == 0 then
 		ns = e.talk_sprite
 		end
-		spr(ns, e.x-mx*8, e.y-my*8,
+		local ey = e.y - my * 8
+		if jumping then
+			local offset = max(sin((updates + e.x*3.2 + e.y*5.3)/20)*6, 0)
+			if e.lastjmp == nil and offset != 0 then
+				offset = 0
+			else
+				e.lastjmp = offset
+			end
+			ey -= offset
+		elseif e.lastjmp != nil then
+			local offset = max(sin((updates + e.x*3.2 + e.y*5.3)/20)*6, 0)
+			if offset = 0 then e.lastjmp = nil end
+			ey -= offset
+		end
+		spr(ns, e.x-mx*8 + ox, ey + oy,
 			1, 1, e.flp)
 	end
 
 
-	if playerarrived == 1 then
-		local ps = 1
-		if player.moving then
-			if flr(updates/4) % 2 == 0 then
-				ps = 2
+	if sid == 20 then
+		local bx1 = 7 * 8
+		for i = 4, 12 do
+			local col = 4
+			if i > 9 then
+				col = 2
+			end
+			line(bx1 + 8, 3 * 8, bx1 + i, bx1, col)
+		end
+		local k = -1
+		for i = 0, 5 do
+			local I = i * 4
+			line(bx1 + 8 - i/3, 3 * 8 + I, bx1 - 4 - i/2 - k, 4 * 8 + I, 11)
+			line(bx1 + 8 + i/3, 3 * 8 + I, bx1 + 8 + 12 + i/2 + k, 4 * 8 + I, 11)
+
+			line(bx1 + 8 - i/3, 3 * 8 + I + 1, bx1 - 4 - i/2 - k, 4 * 8 + I + 1, 3)
+			line(bx1 + 8 + i/3, 3 * 8 + I + 1, bx1 + 8 + 12 + i/2 + k, 4 * 8 + I + 1, 3)
+			k += 1
+			if i % 2 == 0 then
+				k = 0
 			end
 		end
-		local pgx = cx%128 - 4
-		local pgy = cy%128 - 4
-		if player.rock then
-			ps += 2
-			spr(43, pgx + 1, pgy - 8 + ps-3,
-				1, 1, false)
-		end
+	--rectfill(7 * 8 + 4, 4 * 8, 8 * 8 + 2, 5 * 8, 4)
+	--rectfill(7 * 8 + 4, 5 * 8, 8 * 8 + 3, 7 * 8, 4)
+	end
 
-		spr(ps, pgx, pgy,
-			1, 1, player.flp)
+	if gamestate == 1 then
+
+		if playerarrived == 1 then
+			local ps = 1
+			if player.moving then
+				if flr(updates/4) % 2 == 0 then
+					ps = 2
+				end
+			end
+			local pgx = cx%128 - 4 + ox
+			local pgy = cy%128 - 4 + oy
+			if player.rock then
+				ps += 2
+				spr(43, pgx + 1, pgy - 8 + ps-3,
+					1, 1, false)
+			end
+
+			spr(ps, pgx, pgy,
+				1, 1, player.flp)
 
 		--if player.dir == up then
 		--	pgy += ps-3
 		--	rectfill(pgx + 2, pgy + 2, pgx + 5, pgy + 4, 4)
 		--end
-	else
-		local sledspr = 13
-		local xx = lasttx-arrivelim
-		if xx < 20 then
-			lasttx += 3
-		elseif xx < 25 then
-			if not arrivalsoundplayed then
-				sfx(-1, 0)
-				sfx(1)
-				arrivalsoundplayed = true
-			end
-			lasttx += 2
-		elseif xx < 30 then
-			lasttx += 1
-		elseif xx < 170 then
-			if xx > 80 and xx < 120 then
-				sledspr = 12
-			end
-			lasttx += 1
-			xx = 30
 		else
-			local npc = {
-				x = 30,
-				y = 60,
-				flp = false,
-				talks = false,
-				int = 0,
-				id = 2,
-				sprite = 15
-			}
-			add(npcs, npc)
-			playerarrived = 1
-			sfx(2)
-			return
+			local sledspr = 13
+			local xx = lasttx-arrivelim
+			if xx < 20 then
+				lasttx += 3
+			elseif xx < 25 then
+				if not arrivalsoundplayed then
+					sfx(-1, 0)
+					sfx(1)
+					arrivalsoundplayed = true
+				end
+				lasttx += 2
+			elseif xx < 30 then
+				lasttx += 1
+			elseif xx < 170 then
+				if xx > 80 and xx < 120 then
+					sledspr = 12
+				end
+				lasttx += 1
+				xx = 30
+			else
+				local npc = {
+					x = 30,
+					y = 60,
+					flp = false,
+					talks = false,
+					int = 0,
+					id = 2,
+					sprite = 15
+				}
+				add(npcs, npc)
+				playerarrived = 1
+				sfx(2)
+				return
+			end
+			spr(sledspr, xx, 59, 1, 1)
 		end
-		spr(sledspr, xx, 59, 1, 1)
-	end
 
 
-	ptext("screen "..sid, 0, 0, 7)
+		if sid == 15 then
+			local for_removal = {}
+			local i = 1
+			for p in all(particles) do
+				circfill(p.x, p.y, p.rad, p.col)
+				p.y -= 0.5
+				if p.y < -10 then
+					add(for_removal, i)
+				end
+				i += 1
+			end
+			for pi in all(for_removal) do
+				deli(particles, pi)
+			end
+		end
 
 
-	if teleportation != nil then
+		if teleportation != nil then
 		tx = (player.x + 4) % 128
 		ty = (player.y + 4) % 128
 		fill_outside_circle(tx, ty, 100 - teleportation_stage, 0)
@@ -178,6 +268,10 @@ function drawmap()
 		if teleportation_stage >= 100 then
 			player.x = teleportation.dx
 			player.y = teleportation.dy
+			if not snowscene_played and watertreatments_stage >= WT_FIN then
+				snowscene_played = true
+				gamestate = 2
+			end
 			teleportation = nil
 		end
 	elseif teleportation_stage != 0 then
@@ -189,7 +283,13 @@ function drawmap()
 			teleportation_stage = 0
 		end
 	end
+	ptext("screen "..sid, 0, 0, 7)
+
 	ptext("s "..teleportation_stage, 0, 8, 7)
+	ptext("w "..watertreatments_stage, 0, 16, 7)
+	end
+
+
 end
 
 function fill_outside_circle(cx, cy, r, col)
@@ -205,11 +305,11 @@ function fill_outside_circle(cx, cy, r, col)
 	end
 end
 
-function drspeach(base_y)
+function drspeech(base_y)
 	local h = 29
 	rectfill(8,8 + base_y,128-8,h+8 + base_y, 0)
 	rect(8,8 + base_y,128-8,h+8 + base_y, 13)
-	ptext(speach, 11, 11 + base_y, 7)
+	ptext(speech, 11, 11 + base_y, 7)
 end
 
 function ptext(text, x, y, col)

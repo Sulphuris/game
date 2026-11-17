@@ -42,8 +42,8 @@ up = 1
 right = 2
 down = 3
 
-speach = ""
-speacht = ""
+speech = ""
+speecht = ""
 spfin = nil
 spaft = nil
 
@@ -77,6 +77,10 @@ govblocked = false
 slotfilled = false
 hostsatisfied = false
 watertreatmentsoff = false
+watertreatments_stage = 0
+snowscene_played = false
+
+WT_FIN = 10
 
 -- add wolfs
 npcas[5] = function(x, y)
@@ -121,7 +125,7 @@ npcas[32] = function(x, y)
 end
 -- rabbit
 npcas[21] = function(x, y)
-    return {
+    RABBIT = {
         x = x * 8,
         y = y * 8,
         flp = false,
@@ -132,10 +136,11 @@ npcas[21] = function(x, y)
         flippable = true,
         int = 0 -- interaction count
     }
+    return RABBIT
 end
 -- hedgehog
 npcas[19] = function(x, y)
-    return {
+    HEDGEHOG = {
         x = x * 8,
         y = y * 8,
         flp = false,
@@ -146,6 +151,7 @@ npcas[19] = function(x, y)
         flippable = true,
         int = 0 -- interaction count
     }
+    return HEDGEHOG
 end
 
 -- beaver
@@ -165,7 +171,7 @@ npcas[35] = function(x, y)
 end
 -- red_cloak
 npcas[16] = function(x, y)
-    return {
+    RED_CLOAK = {
         x = x * 8,
         y = y * 8,
         flp = false,
@@ -176,6 +182,7 @@ npcas[16] = function(x, y)
         flippable = true,
         int = 0 -- interaction count
     }
+    return RED_CLOAK
 end
 -- host
 npcas[34] = function(x, y)
@@ -246,6 +253,7 @@ function _init()
     npcs = {}
     stoppers = {}
     doors = {}
+    particles = {}
     updates = 0
     gamestate = 0
     playerarrived = 0
@@ -256,9 +264,11 @@ function _init()
     lasttx = arrivelim
     guide_declared = true
     playerarrived = 1
-    --player.x = 119 * 8
-    --player.y = 4 * 8
-    --player.rock = true
+    player.x = 119 * 8
+    player.y = 05 * 8
+    player.rock = true
+    sfx(-1, 0)
+    watertreatments_stage = 10
     -- end debug
 
     -- cafe doors
