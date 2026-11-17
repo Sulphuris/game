@@ -58,6 +58,9 @@ function dissapointment()
 	say(RED_CLOAK, dgredcloak_psf, function()
 		say(HEDGEHOG, dghedgehog_psf2, function()
 			gamestate = 1
+			if rnd(10) == 0 then
+				add_rat()
+			end
 		end)
 	end)
 end

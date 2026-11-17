@@ -67,6 +67,7 @@ ID_SHROOM = 17
 ID_WATERTREATMENTS = 18
 ID_WATERROCK = 19
 ID_SQUIRREL = 20
+ID_RAT = 20.7
 
 speakers = {}
 
@@ -281,8 +282,8 @@ function _init()
     lasttx = arrivelim
     guide_declared = true
     playerarrived = 1
-    player.x = 119 * 8
-    player.y = 4 * 8
+    player.x = 103 * 8
+    player.y = 6 * 8
     player.rock = false
     sfx(-1, 0)
     watertreatments_stage = 10
@@ -357,4 +358,21 @@ function _init()
         flippable = false,
         int = 0 -- interaction count
     })
+end
+
+function add_rat()
+    local rx = 109
+    local ry = 12
+    add(npcs, {
+        x = rx * 8,
+        y = ry * 8,
+        flp = false,
+        talks = false,
+        sprite = 7,
+        talk_sprite = 8,
+        id = ID_RAT,
+        flippable = true,
+        int = 0 -- interaction count
+    })
+    mset(rx, ry, solidbg)
 end

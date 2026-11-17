@@ -514,6 +514,25 @@ speakers[ID_SQUIRREL] = function(e)
  say(e, dial)
 end
 
+speakers[ID_RAT] = function(e)
+ local dial = dialoguerat
+
+ if e.int == 1 then
+  dial = dialoguerat2
+ end
+ if e.int == 2 then
+  dial = dialoguerat3
+ end
+ if e.int > 2 then
+  dial = dialoguerat4
+ end
+
+
+ say(e, dial, function()
+  e.flp = false
+ end)
+end
+
 function speak_by_e(e)
  local spf = speakers[e.id]
  if spf != nil then

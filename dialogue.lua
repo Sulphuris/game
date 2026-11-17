@@ -242,8 +242,8 @@ dialoguesquirrel_rock = {
 dgrabbit_sf1 = {
  "khem-khem...",
  "oh, thou, lunar raven...",
- "thou, eh...",
- "thou stars haven't been\nwatered for two months",
+ "thy, eh...",
+ "thy stars haven't been\nwatered for two months",
  "and, err... right...",
  "cover the sky with clouds,\nwater them, give us some\nsnow!",
  "oh, lunar raven...",
@@ -288,4 +288,30 @@ dgredcloak_psf = {
 
 dghedgehog_psf2 = {
  "welp."
+}
+
+dialoguerat = {
+ "i was supposed to win the\nnext election.",
+ "but rats aren't welcome\nanywhere."
+}
+
+dialoguerat2 = {
+ "people seriously just voted\nfor the least meaningful\ncandidate because they\ndidn't like an idea of rat-",
+ "being the only alternative.",
+ "because how can a rat be\nin charge?",
+ "well, they are evvviilll\nafter all",
+ "and scccarrry, right?",
+ "and it doesn't metter if\nthis rat is the only one\nwith higher education in\nthe entire forest.",
+ "or, just any kind of\neducation whatsoever..."
+}
+
+dialoguerat3 = {
+ "and how did this turn out?\nthey're still hoping for\nhim to return and fix\neverything.",
+ "you think they forgot\nanother option? i still got\nthe second place. i know\nhow to fix things.",
+ "and unlike him i am\nactually present.",
+ "but they will unite around\nanyone to not let a rat be\nany kind of authority."
+}
+
+dialoguerat4 = {
+ "leave me gradma i'm in\nsadness."
 }
