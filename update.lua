@@ -24,7 +24,14 @@ function _update()
 end
 
 function update_water_treatments()
- if watertreatments_stage == 0 then return end
+ local cx = x + 4
+ local cy = y + 4
+ local mx = flr(cx/128)*16
+ local my = flr(cy/128)*16
+
+ local sid = (mx/16) + my/2;
+
+ if watertreatments_stage == 0 or sid != 15 then return end
  if watertreatments_stage >= WT_FIN and updates % 10 == 0 then
   add(particles, {
    x = (4 + rnd(7)) * 8,

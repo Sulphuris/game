@@ -146,7 +146,7 @@ function drawmap(x, y)
 			ey -= offset
 		elseif e.lastjmp != nil then
 			local offset = max(sin((updates + e.x*3.2 + e.y*5.3)/20)*6, 0)
-			if offset = 0 then e.lastjmp = nil end
+			if offset == 0 then e.lastjmp = nil end
 			ey -= offset
 		end
 		spr(ns, e.x-mx*8 + ox, ey + oy,
