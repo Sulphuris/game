@@ -21,6 +21,7 @@ end
 snow = 0
 jumping = false
 SN_FIN = 500
+music_stopped = false
 
 function ssetup()
 	movenpc(BEAVER, 68, 40, false)
@@ -35,6 +36,7 @@ function ssetup2()
 			say(RABBIT, dgrabbit_sf3, function()
 				say(HEDGEHOG, dghedgehog_ft4, function()
 					snow = 1
+					music(0)
 					say(RABBIT, dgrabbit_sf5, function()
 						say(RABBIT, dgrabbit_sf6, function()
 							say(HEDGEHOG, dghedgehog_ft7, function()
@@ -66,6 +68,10 @@ function updatesnowflakes()
 	end
 	if su == 50 then
 		ssetup2()
+	end
+	if snow > SN_FIN and not music_stopped then
+		music(-1, 5000)
+		music_stopped = true
 	end
 	if snow > SN_FIN + 100 then
 		jumping = false

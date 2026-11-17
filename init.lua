@@ -281,8 +281,8 @@ function _init()
     lasttx = arrivelim
     guide_declared = true
     playerarrived = 1
-    player.x = 37 * 8
-    player.y = 41 * 8
+    player.x = 119 * 8
+    player.y = 4 * 8
     player.rock = false
     sfx(-1, 0)
     watertreatments_stage = 10
