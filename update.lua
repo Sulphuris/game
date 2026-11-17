@@ -24,8 +24,8 @@ function _update()
 end
 
 function update_water_treatments()
- local cx = x + 4
- local cy = y + 4
+ local cx = player.x + 4
+ local cy = player.y + 4
  local mx = flr(cx/128)*16
  local my = flr(cy/128)*16
 
@@ -425,16 +425,22 @@ speakers[ID_ROCKNEST] = function(e)
    if t == 43 then
     t = -1
     e.empty = true
+    local sact = function(e)
+     if player.rock then
+      say(e, dialoguerockstopper)
+      return true
+     end
+     return false
+    end
     add(stoppers, {
      x = 91 * 8,
      y = 21 * 8,
-     act = function(e)
-       if player.rock then
-        say(e, dialoguerockstopper)
-        return true
-       end
-      return false
-     end
+     act = sact
+    })
+    add(stoppers, {
+     x = 84 * 8,
+     y = 29 * 8,
+     act = sact
     })
    end
    mset(91, 27, t + 1)
