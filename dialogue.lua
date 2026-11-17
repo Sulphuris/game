@@ -221,6 +221,22 @@ dialoguewatertreatments = {
  "you turn off water\ntreatments."
 }
 
+-- squirrel
+
+dialoguesquirrel = {
+ "anyone wants super-rare\norange needles?",
+ "cones, maybe?",
+ "discount to the first\ncustomer!"
+}
+
+dialoguesquirrel2 = {
+ "cheaper at night!"
+}
+
+dialoguesquirrel_rock = {
+ "oh.\nsorry dear, we don't accept\nthis currency."
+}
+
 -- snowflakes scene
 
 dgrabbit_sf1 = {

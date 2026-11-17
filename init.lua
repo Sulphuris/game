@@ -66,6 +66,7 @@ ID_ROCKNEST = 16
 ID_SHROOM = 17
 ID_WATERTREATMENTS = 18
 ID_WATERROCK = 19
+ID_SQUIRREL = 20
 
 speakers = {}
 
@@ -241,6 +242,22 @@ npcas[80] = function(x, y)
     }
 end
 
+-- squirrel
+
+npcas[52] = function(x, y)
+    return {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 52,
+        talk_sprite = 53,
+        id = ID_SQUIRREL,
+        flippable = true,
+        int = 0 -- interaction count
+    }
+end
+
 function _init()
     player = {
         x = 40, --70 + 40 + 3 * 128,
@@ -264,9 +281,9 @@ function _init()
     lasttx = arrivelim
     guide_declared = true
     playerarrived = 1
-    player.x = 119 * 8
-    player.y = 05 * 8
-    player.rock = true
+    player.x = 37 * 8
+    player.y = 41 * 8
+    player.rock = false
     sfx(-1, 0)
     watertreatments_stage = 10
     -- end debug
@@ -308,6 +325,7 @@ function _init()
             --mset(x, y, 49)
             npca = npcas[til]
             if npca != nil then
+                printh(""..til, "aaa")
                 if til != 80 then
                  mset(x, y, solidbg)
                 end

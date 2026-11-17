@@ -39,7 +39,7 @@ function drawmap(x, y)
 
 	pal(3, theme.sec)
 	pal(11, theme.prim)
-	if sid == 21 or sid == 22 then
+	if sid == 21 or sid == 22 or sid == 18 then
 		pal(2, 4)
 		pal(8, 9)
 		pal(14, 2)

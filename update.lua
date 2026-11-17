@@ -494,8 +494,24 @@ speakers[ID_WATERTREATMENTS] = function(e)
     int = 0 -- interaction count
    })
   end)
-
  end
+end
+
+speakers[ID_SQUIRREL] = function(e)
+ local dial = dialoguesquirrel
+
+ --if e.int == 1 then
+ -- dial = dialoguerabbit2
+ --end
+ if e.int > 0 then
+  dial = dialoguesquirrel2
+ end
+
+ if player.rock then
+  dial = dialoguesquirrel_rock
+ end
+
+ say(e, dial)
 end
 
 function speak_by_e(e)
