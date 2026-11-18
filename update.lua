@@ -280,91 +280,148 @@ speakers[ID_GOVROCK] = function(e)
 end
 
 speakers[ID_RABBIT] = function(e)
- local dial = dialoguerabbit
+ if snowscene_played then
+  local dial = dialoguerabbit_tree
 
- if e.int == 1 then
-  dial = dialoguerabbit2
- end
- if e.int > 1 then
-  dial = dialoguerabbit3
- end
+  say(e, dial, function()
+   e.flp = true
+  end)
+ else
+  local dial = dialoguerabbit
 
- if player.rock then
-  dial = dialoguerabbit_rock
- end
+  if e.int == 1 then
+   dial = dialoguerabbit2
+  end
+  if e.int > 1 then
+   dial = dialoguerabbit3
+  end
 
- say(e, dial, function()
-  e.flp = false
- end)
+  if player.rock then
+   dial = dialoguerabbit_rock
+  end
+
+  say(e, dial, function()
+   e.flp = false
+  end)
+ end
 end
 
 speakers[ID_BEAVER] = function(e)
- local dial = dialoguebeaver
+ if snowscene_played then
+  local dial = dialoguebeaver_tree
 
- if player.rock then
-  dial = dialoguebeaver_rock2
-  if e.rint == nil then
-   dial = dialoguebeaver_rock
-   e.rint = true
+  if e.int > 0 then
+   dial = dialoguebeaver2_tree
+
+   say(e, dial, function()
+    e.flp = false
+   end)
+   return
   end
-  e.int -= 1
- end
 
- say(e, dial, function()
-  e.flp = true
- end)
+  say(e, dial, function()
+   e.flp = false
+   HEDGEHOG.flp = true
+   say(HEDGEHOG, dialoguehedgehog_tree_postb, function()
+    HEDGEHOG.flp = false
+    post_snowflakes_beaver_talked = true
+    add_rat()
+   end)
+  end)
+ else
+  local dial = dialoguebeaver
+
+  if player.rock then
+   dial = dialoguebeaver_rock2
+   if e.rint == nil then
+    dial = dialoguebeaver_rock
+    e.rint = true
+   end
+   e.int -= 1
+  end
+
+  say(e, dial, function()
+   e.flp = true
+  end)
+ end
 end
 
 inc_materials = false
 
 speakers[ID_HEDGEHOG] = function(e)
- local dial = dialoguehedgehog
+ if snowscene_played then
+  local dial = dialoguehedgehog_tree
 
- if player.rock then
-  dial = dialoguehedgehog_rock
- elseif inc_materials then
-  dial = dialoguehedgehog_postmaterials
- elseif BEAVER.int > 0 then
-  dial = dialoguehedgehog_postbeaver
-  inc_materials = true
   say(e, dial, function()
-   say(BEAVER, {"better"}, function()
-    say(e, {"what then?"}, function()
-     say(BEAVER, {"better to not speak about\nit to someone you have an\nincriminating material on."})
+   e.flp = false
+  end)
+ else
+  local dial = dialoguehedgehog
+
+  if player.rock then
+   dial = dialoguehedgehog_rock
+  elseif inc_materials then
+   dial = dialoguehedgehog_postmaterials
+  elseif BEAVER.int > 0 then
+   dial = dialoguehedgehog_postbeaver
+   inc_materials = true
+   say(e, dial, function()
+    say(BEAVER, {"better"}, function()
+     say(e, {"what then?"}, function()
+      say(BEAVER, {"better to not speak about\nit to someone you have an\nincriminating material on."})
+     end)
     end)
    end)
-  end)
-  e.flp = false
-  return
- end
+   e.flp = false
+   return
+  end
 
- say(e, dial, function()
-  e.flp = false
- end)
+  say(e, dial, function()
+   e.flp = false
+  end)
+ end
 end
 
 speakers[ID_REDCLOAK] = function(e)
- local dial = dialogueredcloak
+ if snowscene_played then
+  local dial = dialogueredcloak_tree
 
- if e.int > 0 then
-  dial = dialogueredcloak2
+  if e.int > 0 then
+   dial = dialogueredcloak2_tree
+  end
+
+  say(e, dial, function()
+   e.flp = true
+  end)
+ else
+  local dial = dialogueredcloak
+
+  if e.int > 0 then
+   dial = dialogueredcloak2
+  end
+
+  if player.rock then
+   dial = dialogueredcloak_rock
+   e.int -= 1
+  end
+
+  say(e, dial, function()
+   e.flp = false
+  end)
  end
 
- if player.rock then
-  dial = dialogueredcloak_rock
-  e.int -= 1
- end
 
- say(e, dial, function()
-  e.flp = false
- end)
 end
 
 speakers[ID_HOST] = function(e)
  local dial = dialoguehost
 
  if hostsatisfied then
-  say(e, dialoguesmartrock)
+  if snowscene_played then
+   say(e, dialogueverysmartrock)
+  else
+   say(e, dialoguesmartrock)
+  end
   return
  elseif player.rock then
   say(e, dialoguehost_rock, function()

@@ -171,9 +171,9 @@ dialoguehost_rock = {
 dialoguesmartrock = {
  "the rock will now study\nliterature and cookery.",
 }
---dialoguehost_postrock = {
--- "cafe's host is grateful to\nyou.",
---}
+dialogueverysmartrock = {
+ "the rock studies hard. cafe's host is very proud of it.",
+}
 
 dialoguemenu = {
  "cafe's menu: tea, coffee*,\ndances, books."
@@ -315,3 +315,42 @@ dialoguerat3 = {
 dialoguerat4 = {
  "leave me gradma i'm in\nsadness."
 }
+
+dialogueredcloak_tree = {
+ "there's something wrong\nwith this forest.",
+ "it's all the previous\nforest mayor's fault.",
+ "she did something about the\nclouds so they stopped\nappearing here."
+}
+
+dialogueredcloak2_tree = {
+ "well, we elected her this\nspring, and, er, since a\nnew election is held every\n6 months-",
+ "we didn't think her\nattitude to winter would\naffect anything..."
+}
+
+dialoguerabbit_tree = {
+ "i hate myself for voting\nfor heron.",
+ "did she actually think that\nsnow itself is the reason\nof the cold weather?"
+}
+
+dialoguebeaver_tree = {
+ "i told you it's all a\nconspiracy! first out mayor\ncurses the clouds,",
+ "then we all push into one\ncandidate just to overthrow\nher,",
+ "and right before winning he\ndisappears!",
+ "how can that be a\ncoincidence?"
+}
+
+dialoguebeaver2_tree = {
+ "how can we know that? he\nmight have been kidnapped!"
+}
+
+dialoguehedgehog_tree = {
+ "c'mon, that nearly worked!\njust summon the raven\nagain!",
+ "what?",
+ "what's the problem?"
+}
+
+dialoguehedgehog_tree_postb = {
+ "i'm sure he'll show up\neventually!",
+ "maybe he's just... err,\njust busy casting a spell\nthat will cure the sky!"
+}
+

@@ -16,6 +16,7 @@ function movenpc(npc, x, y, flp)
 	if flp != nil then
 		npc.flp = flp
 	end
+	npc.int = 0
 end
 
 snow = 0
@@ -58,9 +59,9 @@ function dissapointment()
 	say(RED_CLOAK, dgredcloak_psf, function()
 		say(HEDGEHOG, dghedgehog_psf2, function()
 			gamestate = 1
-			if rnd(10) == 0 then
-				add_rat()
-			end
+			--if rnd(10) == 0 then
+			--	add_rat()
+			--end
 		end)
 	end)
 end

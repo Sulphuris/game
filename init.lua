@@ -81,6 +81,7 @@ hostsatisfied = false
 watertreatmentsoff = false
 watertreatments_stage = 0
 snowscene_played = false
+post_snowflakes_beaver_talked = false
 
 WT_FIN = 10
 
@@ -278,17 +279,6 @@ function _init()
 
     sfx(3, 0)
 
-    -- debug
-    lasttx = arrivelim
-    guide_declared = true
-    playerarrived = 1
-    player.x = 103 * 8
-    player.y = 6 * 8
-    player.rock = false
-    sfx(-1, 0)
-    watertreatments_stage = 10
-    -- end debug
-
     -- cafe doors
     add(doors, {
         x = 53 * 8,
@@ -358,6 +348,22 @@ function _init()
         flippable = false,
         int = 0 -- interaction count
     })
+
+
+    -- debug
+    lasttx = arrivelim
+    guide_declared = true
+    playerarrived = 1
+    player.x = 71 * 8
+    player.y = 42 * 8
+    player.rock = false
+    sfx(-1, 0)
+    watertreatments_stage = 10
+    ssetup()
+    snowscene_played = true
+    mset(91, 27, 0)
+    mset(84, 29, 0)
+    -- end debug
 end
 
 function add_rat()
