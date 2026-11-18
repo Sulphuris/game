@@ -82,6 +82,7 @@ watertreatmentsoff = false
 watertreatments_stage = 0
 snowscene_played = false
 post_snowflakes_beaver_talked = false
+mayor_walking = false
 
 WT_FIN = 10
 
@@ -114,7 +115,7 @@ npcas[6] = function(x, y)
 end
 -- add mayor
 npcas[32] = function(x, y)
-    return {
+    MAYOR = {
         x = x * 8,
         y = y * 8,
         flp = false,
@@ -125,6 +126,7 @@ npcas[32] = function(x, y)
         flippable = true,
         int = 0 -- interaction count
     }
+    return MAYOR
 end
 -- rabbit
 npcas[21] = function(x, y)
@@ -355,7 +357,7 @@ function _init()
     guide_declared = true
     playerarrived = 1
     player.x = 71 * 8
-    player.y = 42 * 8
+    player.y = 41 * 8
     player.rock = false
     sfx(-1, 0)
     watertreatments_stage = 10
@@ -363,6 +365,7 @@ function _init()
     snowscene_played = true
     mset(91, 27, 0)
     mset(84, 29, 0)
+    post_snowflakes_beaver_talked = true
     -- end debug
 end
 

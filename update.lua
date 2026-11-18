@@ -78,6 +78,19 @@ function player_ctrl()
   return
  end
 
+ if mayor_walking then
+  MAYOR.x -= 1.8
+  if MAYOR.x < 30*8 then
+   mayor_walking = false
+   mayor_return_setup()
+  end
+  MAYOR.talks = true
+  if player.y + 8 > MAYOR.y and player.y < MAYOR.y + 8 then
+   player.y -= 2
+  end
+  return
+ end
+
  x = player.x
  y = player.y
 
@@ -206,6 +219,7 @@ wolfint = 0
 lastanecdot = 0
 
 speakers[ID_MAYOR] = function(e)
+
  local dial = dialoguem1
 
  if e.int > 0 then
@@ -221,11 +235,31 @@ speakers[ID_MAYOR] = function(e)
    if lastanecdot > #anecdotes then lastanecdot = 1 end
    dial = anecdotes[lastanecdot]
   end
+
+  if post_snowflakes_beaver_talked then
+   dial = dialoguem2
+   if e.int2 == nil then e.int2 = 0 else e.int2 += 1 end
+   if e.int2 == 1 then
+    dial = dialoguem3
+   elseif e.int2 == 2 then
+    dial = dialoguem4
+   elseif e.int2 == 3 then
+    dial = dialoguem5
+   end
+  end
  end
 
-
  say(e, dial, function()
-  e.flp = false
+  if e.int2 != 3 then
+   e.flp = false
+  else
+   e.flp = true
+  end
+ end, 1, function()
+  if e.int2 == 3 then
+   mayor_walking = true
+   mset(44, 8, 0)
+  end
  end)
 end
 
@@ -615,4 +649,8 @@ function colch(x, y)
  dr = fget(dr, 7)
 
  return not (ul or ur or dl or dr)
+end
+
+function mayor_return_setup()
+
 end

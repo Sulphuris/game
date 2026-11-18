@@ -1,4 +1,4 @@
-function say(e, dial, aft, i)
+function say(e, dial, aft, i, aft_penultimate)
  e.talks = true
  local len = count(dial)
  local i = i or 1
@@ -12,7 +12,10 @@ function say(e, dial, aft, i)
     aft()
    end
   else
-   say(e, dial, aft, i+1)
+   if i == len - 1 and aft_penultimate != nil then
+    aft_penultimate()
+   end
+   say(e, dial, aft, i+1, aft_penultimate)
   end
  end
 end
@@ -29,7 +32,9 @@ anecdotes = {
   "another moose walks up and\nsays: move over!",
  },
  {
-  "there is no fish!",
+  "\"there is no fish!\"",
+  "\"who's saying that?\"",
+  "\"director of the skating\nring!\"",
  },
  {
   "a guy goes to a\npsychiatrist.",
@@ -46,6 +51,9 @@ anecdotes = {
  {
   "\"was it you who built these\nroads?\"\n\"yes, why?\"",
   "\"beautiful...\"\n\"what, are they crap?\"",
+ },
+ {
+  "\"belkin, do you speak\nအာ,ို\nဂတ်\n                         ?\"",
  }
 }
 
@@ -55,6 +63,38 @@ anecdoterock = {
  "...",
  ".....",
  "nevermind.",
+}
+
+dialoguem2 = {
+ "\"doctor, help, i keep\nseeing white flies\neverywhere!...\"",
+ "what?",
+ "no, i can't return now,\ni'm not prepared yet.",
+ "i actually ended up in the\nelection by accident!",
+ "i never wanted that kind of\nresponsibility!",
+}
+dialoguem3 = {
+ "but, wait, don't think i'm\njust escaping my duty as a\nmayor.",
+ "just if i had stayed, that\nwould demonstrate my\ncomplete ignorance.",
+ "because i can't allow this\nforest to be operated\nwithout a plan!",
+ "this is why i went here to\nthink through everything...\nwithout distractions.",
+ "and when my plan will be\ncomplete, down to the\nsmallest detail,",
+ "i will go back and... and\nactually implement it.",
+ "but not earlier. i will not\nallow this forest to\ndevelop haphazardly and\njust go with the flow!"
+}
+dialoguem4 = {
+ "and you are the exact kind\nof distraction i was trying\nto avoid!",
+ "go away.",
+ "tell them that the mayor is\nworking... err, wait,\nactually, tell them that\nthe mayor is sick!"
+}
+dialoguem5 = {
+ "right, that's better.\nwait, they think i might be\nkidnapped?",
+ "that's perfect, go tell\nthem that...",
+ "sorry? they also think that\ni might be casting a spell\nto fix the weather?",
+ "they still haven't figured\nit out?!",
+ "and they think just because\nsomeone voted for someone\nthat gives them a magical\npower?!",
+ "ok now i see why they even\nneeded a mayor in such a\nsmall community in a first\nplace...",
+ "what? they also think i'm\ncolorblind???????????????\n?????",
+ "they've gone completely\ncrazy there."
 }
 
 
@@ -136,7 +176,7 @@ dialogueredcloak2 = {
 
 dialogueredcloak_rock = {
  "where do you put it, you\nask?",
- "now, hold on there,\ncitizen!"
+ "now, hold on there..."
 }
 
 dialoguehedgehog = {
@@ -328,8 +368,10 @@ dialogueredcloak2_tree = {
 }
 
 dialoguerabbit_tree = {
+ "we've been waiting for this\nsnow for literal weeks. and\nthis is all what we got?",
  "i hate myself for voting\nfor heron.",
- "did she actually think that\nsnow itself is the reason\nof the cold weather?"
+ "did she actually think that\nsnow itself is the reason\nof the cold weather?",
+ "what difference does it\nmake whether the forest is\nwhite if the winds are\ncolorblind?"
 }
 
 dialoguebeaver_tree = {
