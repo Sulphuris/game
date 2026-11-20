@@ -1,10 +1,17 @@
 function say(e, dial, aft, i, aft_penultimate)
  e.talks = true
+ if e.snd != nil then
+  sfx(rnd(e.snd), 3)
+ else
+  sfx(12)
+ end
  local len = count(dial)
  local i = i or 1
  speecht = dial[i]
+ speeche = e
  spfin = function()
   e.talks = false
+  sfx(-1, 3)
  end
  spaft = function()
   if i == len then
@@ -359,11 +366,11 @@ dialoguerat4 = {
 dialogueredcloak_tree = {
  "there's something wrong\nwith this forest.",
  "it's all the previous\nforest mayor's fault.",
- "she did something about the\nclouds so they stopped\nappearing here."
+ "she did something about the\nclouds so they stopped\nappearing here..."
 }
 
 dialogueredcloak2_tree = {
- "well, we elected her this\nspring, and, er, since a\nnew election is held every\n6 months-",
+ "well, we elected her this\nspring, and... err, since a\nnew election is held every\n6 months-",
  "we didn't think her\nattitude to winter would\naffect anything..."
 }
 
@@ -396,3 +403,65 @@ dialoguehedgehog_tree_postb = {
  "maybe he's just... err,\njust busy casting a spell\nthat will cure the sky!"
 }
 
+
+dialoguem_r1 = {
+ "so, about weather...",
+ "clouds were avoiding this\nforest for some time now.",
+}
+dialoguerabbit_r2 = {
+ "freaking two months with no\nrain or snow whatsoever,\nthat's-",
+}
+
+dialoguem_r3 = {
+ "that's all because of\nyellow spruces brought from\nanother forest.",
+ "they were used to turn a\nforest into a big scarecrow\nthat can only be seen from\nabove."
+}
+dialoguerabbit_r4 = {
+ "what?",
+}
+dialoguem_r5 = {"when a cloud flies near the\nforest, first thing is sees\nis that scarecrow."}
+dialoguem_r6 = {"so it gets scared and flies\nsomewhere else."}
+dialoguem_r7 = {"must be a very convincing\nscarecrow, given that every\nsingle cloud avoided it so\nfar..."}
+dialogue_rabbit_r8 = {"holy cow are you serious?"}
+dialogue_redcloak_r8 = {"so what should we do?.. if\nthe trees are the\nproblem?.. in a forest?"}
+dialogue_wolf1_r9 = {"destroy them then."}
+dialogue_rabbit_r10 = {"we can't just chop them\ndown!"}
+dialogue_wolf2_r11 = {"keep them then."}
+dialogue_squirrel_r12 = {
+ "yes, i've already built a\nbusiness around those\nspruces!",
+ "i mean... that's violence!"
+}
+dialoguem_r13 = {
+ "...",
+ "the trees aren't the\nproblem itself-",
+ "it's the shape they're\narranged in."
+}
+dialoguerabbit_r14 = {
+ "are you suggesting\ntransplanting half the\nforest?"
+}
+dialoguem_r15 = {
+ "well, that isn't very\nrealistic.",
+}
+dialogueredcloak_r16 = {
+ "maybe just... plant more\nyellow spruces?",
+ "to make it, er, a different\nshape...",
+ "the one that isn't scary.",
+ "although we may spend more\ntime just gathering spruce\ncones than we will on the\nactual planting process..."
+}
+dialogue_hedgehog_r16 = {"oh yeah that's a great\nidea!"}
+dialogue_squirrel_r17 = {
+ "no it's not! what about my\nbusiness??",
+ "it'll be destroyed if these\nspruces become less rare!"
+}
+dialogue_wolf1_r18 = {"there is no saving it now."}
+dialogue_wolf2_r19 = {"not that it's particularly\nneeded."}
+dialogue_mayor_r20 = {
+ "we'll just be wasting our\ntime that way. unless-",
+ "yes, actually",
+ "squirrel",
+ "i conduct public\nprocurement",
+ "for all the yellow spruce\ncones you have left."
+}
+dialogue_squirrel_r21 = {
+ "woooooooooooooooooooooooooo\nooooooooooooooooooooooooooo\nooooooooooooooooooooooooooo\nooooooooooooooooooooooooooo"
+}

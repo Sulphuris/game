@@ -83,12 +83,14 @@ watertreatments_stage = 0
 snowscene_played = false
 post_snowflakes_beaver_talked = false
 mayor_walking = false
+mayor_returned = false
+mrt_played = false
 
 WT_FIN = 10
 
 -- add wolfs
 npcas[5] = function(x, y)
-    return {
+    WOLF1 = {
         x = x * 8,
         y = y * 8,
         flp = false,
@@ -97,11 +99,13 @@ npcas[5] = function(x, y)
         talk_sprite = 6,
         id = ID_WOLF1,
         flippable = true,
+        snd = {27, 28},
         int = 0 -- interaction count
     }
+    return WOLF1
 end
 npcas[6] = function(x, y)
-    return {
+    WOLF2 = {
         x = x * 8,
         y = y * 8,
         flp = true,
@@ -110,8 +114,10 @@ npcas[6] = function(x, y)
         talk_sprite = 6,
         id = ID_WOLF2,
         flippable = true,
+        snd = {27, 28},
         int = 0 -- interaction count
     }
+    return WOLF2
 end
 -- add mayor
 npcas[32] = function(x, y)
@@ -124,6 +130,7 @@ npcas[32] = function(x, y)
         talk_sprite = 33,
         id = ID_MAYOR,
         flippable = true,
+        snd = {17, 18, 19},
         int = 0 -- interaction count
     }
     return MAYOR
@@ -139,6 +146,7 @@ npcas[21] = function(x, y)
         talk_sprite = 22,
         id = ID_RABBIT,
         flippable = true,
+        snd = {8, 10},
         int = 0 -- interaction count
     }
     return RABBIT
@@ -154,6 +162,7 @@ npcas[19] = function(x, y)
         talk_sprite = 20,
         id = ID_HEDGEHOG,
         flippable = true,
+        snd = {14, 15},
         int = 0 -- interaction count
     }
     return HEDGEHOG
@@ -170,6 +179,7 @@ npcas[35] = function(x, y)
         talk_sprite = 36,
         id = ID_BEAVER,
         flippable = true,
+        snd = {9, 16},
         int = 0 -- interaction count
     }
     return BEAVER
@@ -185,6 +195,7 @@ npcas[16] = function(x, y)
         talk_sprite = 17,
         id = ID_REDCLOAK,
         flippable = true,
+        snd = {11, 13},
         int = 0 -- interaction count
     }
     return RED_CLOAK
@@ -249,7 +260,7 @@ end
 -- squirrel
 
 npcas[52] = function(x, y)
-    return {
+    SQUIRREL = {
         x = x * 8,
         y = y * 8,
         flp = false,
@@ -258,8 +269,10 @@ npcas[52] = function(x, y)
         talk_sprite = 53,
         id = ID_SQUIRREL,
         flippable = true,
+        snd = {25, 26},
         int = 0 -- interaction count
     }
+    return SQUIRREL
 end
 
 function _init()
@@ -356,7 +369,7 @@ function _init()
     lasttx = arrivelim
     guide_declared = true
     playerarrived = 1
-    player.x = 71 * 8
+    player.x = 94 * 8
     player.y = 41 * 8
     player.rock = false
     sfx(-1, 0)
@@ -366,6 +379,9 @@ function _init()
     mset(91, 27, 0)
     mset(84, 29, 0)
     post_snowflakes_beaver_talked = true
+    mayor_return_setup()
+    --gamestate = 3
+    --cloud_cutscene_dialogues()
     -- end debug
 end
 

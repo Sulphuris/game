@@ -9,12 +9,14 @@ function _draw()
 		drawmap(71 * 8, 40 * 8)
 		drawsnowflakes()
 	-- snowflakes scene
+	elseif gamestate == 3 then
+		drawcloudscene()
 	end
 
 
 	if speech != "" then
 	local base_y = 0
-	if (player.y % 128) < 40 then
+	if (speeche.y % 128) < 40 or gamestate == 3 then
 		base_y = 128 - 29 - 16
 	end
 	drspeech(base_y)
@@ -272,6 +274,7 @@ function drawmap(x, y)
 				snowscene_played = true
 				gamestate = 2
 			end
+			sfx(21)
 			teleportation = nil
 		end
 	elseif teleportation_stage != 0 then

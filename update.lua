@@ -8,6 +8,11 @@ function _update()
   update_water_treatments()
  elseif gamestate == 2 then
   updatesnowflakes()
+ elseif gamestate == 3 then
+  if speech == "" then
+  elseif btnp(🅾️) then
+   speech_press_c()
+  end
  end
 
 
@@ -52,6 +57,9 @@ function update_water_treatments()
      mset(125, 20, 0)
      mset(124, 21, 0)
     end
+    if watertreatments_stage == 4 then
+     sfx(20)
+    end
     if watertreatments_stage == 6 then
      mset(123, 28, 80)
     end
@@ -70,7 +78,7 @@ steps = 0
 function player_ctrl()
  if not guide_declared and steps > 30 then
   player.moving = false
-  say(BEAVER, dialogueguide)
+  say({}, dialogueguide)
   guide_declared = true
   return
  end
@@ -91,8 +99,21 @@ function player_ctrl()
   return
  end
 
+ local cx = player.x + 4
+ local cy = player.y + 4
+ local mx = flr(cx/128)*16
+ local my = flr(cy/128)*16
+
+ local sid = (mx/16) + my/2;
+
  x = player.x
  y = player.y
+
+ if mayor_returned and sid == 22 and not mrt_played then
+  player.moving = false
+  mayor_return_setup2()
+  return
+ end
 
  local mv = false;
  if speech == "" then
@@ -279,6 +300,7 @@ speakers[ID_WOLF1] = function(e)
   say(e, dialoguewolfs_rock, function()
    e.flp = e.id == ID_WOLF2
    player.rock = false
+   sfx(23)
    govblocked = true
    add(npcs, {
     x = 87 * 8 + 5,
@@ -460,6 +482,7 @@ speakers[ID_HOST] = function(e)
  elseif player.rock then
   say(e, dialoguehost_rock, function()
    player.rock = false
+   sfx(23)
    hostsatisfied = true
    add(npcs, {
     x = 59 * 8 + 1,
@@ -503,6 +526,7 @@ speakers[ID_ROCKNEST] = function(e)
 
  if player.rock then
   player.rock = false
+  sfx(23)
   local t = mget(91, 27)
   mset(91, 27, t - 1)
  else
@@ -511,6 +535,7 @@ speakers[ID_ROCKNEST] = function(e)
   if e.int > 0 then dial = {dialoguerocknest[#dialoguerocknest]} end
   say(e, dial, function()
    player.rock = true
+   sfx(22)
    specialremovalpending = true
    local t = mget(91, 27)
    if t == 43 then
@@ -577,6 +602,7 @@ speakers[ID_WATERTREATMENTS] = function(e)
  if player.rock then
   say(e, dialoguewatertreatments, function()
    player.rock = false
+   sfx(23)
    watertreatmentsoff = true
    watertreatments_stage = 1
    add(npcs, {
@@ -649,8 +675,4 @@ function colch(x, y)
  dr = fget(dr, 7)
 
  return not (ul or ur or dl or dr)
-end
-
-function mayor_return_setup()
-
 end
