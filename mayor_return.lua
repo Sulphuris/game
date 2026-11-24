@@ -82,6 +82,33 @@ function post_stage_setup()
     mark_plantable(72, 53)
     mark_plantable(66, 51)
     mark_plantable(63, 54)
+
+    cool_seedling(70, 61)
+    cool_seedling(65, 55)
+    cool_seedling(51, 52)
+    cool_seedling(60, 54)
+    cool_seedling(61, 53)
+
+    movenpc(BEAVER, 71, 61)
+    BEAVER.flp = true
+    movenpc(HEDGEHOG, 69, 61)
+    BEAVER.flippable = false
+    HEDGEHOG.flippable = false
+end
+
+function cool_seedling(x, y)
+    add(npcs, {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 124,
+        talk_sprite = 124,
+        id = ID_MARK,
+        flippable = false,
+        snd = nil,
+        int = 0 -- interaction count
+    })
 end
 
 total_marks = 0
@@ -169,8 +196,8 @@ function post_cloud_dialogues_setup()
                                 HEDGEHOG.flp = false
                                 return task_goto(95*8, 40*8, function(e)
                                     HEDGEHOG.flippable = true
-                                    HEDGEHOG.flp = true
-                                    post_stage_setup()
+                                    HEDGEHOG.flp = false
+                                    if e == BEAVER then post_stage_setup() end
                                 end)
                             end)
                             HEDGEHOG.flippable = false

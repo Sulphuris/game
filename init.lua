@@ -119,7 +119,7 @@ end
 
 -- beaver
 npcas[35] = function(x, y)
-    BEAVER = npc_ctor(x, y, false, 35, 36, ID_BEAVER, true, {9, 16})
+    BEAVER = npc_ctor(x, y, true, 35, 36, ID_BEAVER, true, {9, 16})
     return BEAVER
 end
 -- red_cloak

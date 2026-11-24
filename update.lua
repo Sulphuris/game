@@ -384,7 +384,34 @@ speakers[ID_RABBIT] = function(e)
  end
 end
 
+gen_h = 0
+gen_b = 0
+
 speakers[ID_BEAVER] = function(e)
+ if stage_scene_finished then
+  local dial = {"a normal seedling."}
+
+  if gen_h > 0 then if gen_h == 1 then
+    gen_b = 2
+    dial = {"it appears normal to me.", "what's special about it?"}
+  elseif gen_h == 2 then
+    gen_b = 3
+    dial = {"it appears normal to me."}
+  elseif gen_h == 3 then
+    gen_b = 4
+    dial = {"no, it's pretty normal."}
+  elseif gen_h == 4 then
+    gen_b = 5
+    dial = {"i don't think it's cool.", "i think it's pretty normal after all."}
+  else
+    gen_b = 6
+    dial = {"yes, it's 100% normal.", "all seedlings smile."}
+  end end
+  say(e, dial, function()
+   e.flp = true
+  end)
+  return
+ end
  if snowscene_played then
   local dial = dialoguebeaver_tree
 
@@ -427,6 +454,32 @@ end
 inc_materials = false
 
 speakers[ID_HEDGEHOG] = function(e)
+ if stage_scene_finished then
+   local dial = {"cool seedling?"}
+
+   if gen_b == 0 then
+       gen_h = 1
+   elseif gen_b == 1 then
+       dial = {"it's cool."}
+       gen_h = 2
+   elseif gen_b == 2 then
+       dial = {"no, it's cool."}
+       gen_h = 3
+   elseif gen_b == 3 then
+       dial = {"i don't think so.", "i think it's cool."}
+       gen_h = 4
+   elseif gen_b == 4 then
+       dial = {"nah.", "it's cool.", "it's even smiling."}
+       gen_h = 5
+   else
+       dial = {"no, it's not normal, i'm\ntelling you.", "it's cool."}
+       gen_h = 6
+   end
+   say(e, dial, function()
+    e.flp = false
+   end)
+   return
+  end
  if snowscene_played then
   local dial = dialoguehedgehog_tree
 
