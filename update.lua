@@ -358,7 +358,15 @@ speakers[ID_GOVROCK] = function(e)
 end
 
 speakers[ID_RABBIT] = function(e)
- if snowscene_played then
+ if stage_scene_finished then
+  local dial = dialoguerabbit_postm1
+
+  if e.int > 0 then dial = dialoguerabbit_postm2 end
+
+  say(e, dial, function()
+   e.flp = true
+  end)
+ elseif snowscene_played then
   local dial = dialoguerabbit_tree
 
   say(e, dial, function()

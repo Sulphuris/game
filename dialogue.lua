@@ -516,3 +516,12 @@ dialogue_redcloak_postm2 = {
 dialoguemark = {
     "a mark indicating where a\nseedling should be planted."
 }
+dialoguerabbit_postm1 = {
+    "phew, i'm tired, boss...",
+    "i've already buried 30 of\nthem... phew..."
+}
+dialoguerabbit_postm2 = {
+    "it's alright, it's alright.\nit'll finally snow soon...",
+    "and i'll become\ninvisible...",
+    "and i'll become\ninvisible!!!!!!!!"
+}

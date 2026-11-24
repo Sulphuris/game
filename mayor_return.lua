@@ -89,11 +89,21 @@ function post_stage_setup()
     cool_seedling(60, 54)
     cool_seedling(61, 53)
 
+
     movenpc(BEAVER, 71, 61)
     BEAVER.flp = true
     movenpc(HEDGEHOG, 69, 61)
     BEAVER.flippable = false
     HEDGEHOG.flippable = false
+
+    cool_seedling(53, 47)
+    cool_seedling(56, 46)
+    cool_seedling(55, 45)
+    cool_seedling(58, 46)
+    cool_seedling(62, 47)
+    cool_seedling(59, 44)
+    RABBIT.flp = true
+    movenpc(RABBIT, 54, 47)
 end
 
 function cool_seedling(x, y)
