@@ -67,7 +67,8 @@ ID_SHROOM = 17
 ID_WATERTREATMENTS = 18
 ID_WATERROCK = 19
 ID_SQUIRREL = 20
-ID_RAT = 20.7
+ID_RAT = 21
+ID_SAPLING_STORAGE = 22
 
 speakers = {}
 
@@ -85,6 +86,8 @@ post_snowflakes_beaver_talked = false
 mayor_walking = false
 mayor_returned = false
 mrt_played = false
+stage_scene_started = false
+stage_scene_finished = false
 
 WT_FIN = 10
 
@@ -369,7 +372,7 @@ function _init()
     lasttx = arrivelim
     guide_declared = true
     playerarrived = 1
-    player.x = 94 * 8
+    player.x = 96 * 8
     player.y = 41 * 8
     player.rock = false
     sfx(-1, 0)
@@ -380,6 +383,12 @@ function _init()
     mset(84, 29, 0)
     post_snowflakes_beaver_talked = true
     mayor_return_setup()
+	mrt_played = true
+-- 	post_cloud_cutscene_dialogues()
+    post_cloud_dialogues_squirrel_setup()
+    say(SQUIRREL, dialogue_squirrel_r21, function()
+        post_cloud_dialogues_setup()
+    end)
     --gamestate = 3
     --cloud_cutscene_dialogues()
     -- end debug
@@ -397,6 +406,7 @@ function add_rat()
         talk_sprite = 8,
         id = ID_RAT,
         flippable = true,
+        snd = {29},
         int = 0 -- interaction count
     })
     mset(rx, ry, solidbg)

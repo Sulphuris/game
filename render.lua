@@ -16,7 +16,7 @@ function _draw()
 
 	if speech != "" then
 	local base_y = 0
-	if (speeche.y % 128) < 40 or gamestate == 3 then
+	if (speeche.y != nil and (speeche.y % 128) < 40) or gamestate == 3 then
 		base_y = 128 - 29 - 16
 	end
 	drspeech(base_y)

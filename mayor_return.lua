@@ -15,6 +15,133 @@ end
 
 show_scarecrow = false
 
+function task_goto(x, y, aft, freq)
+    return {
+        act = function(e)
+            if e.x < x then
+                e.x += 1
+                e.flp = false
+            elseif e.x > x then
+                e.x -= 1
+                if e.flippable then
+                    e.flp = true
+                end
+            end
+            if e.y < y then
+                e.y += 1
+            elseif e.y > y then
+                e.y -= 1
+            end
+            if e.flippable then
+                e.talks = true
+            end
+        end,
+        done = function(e)
+            local d = e.x == x and e.y == y
+            if d then e.talks = false end
+            return d
+        end,
+        aft = aft,
+        freq = freq or 2
+    }
+end
+
+function post_stage_setup()
+    stage_scene_finished = true
+    add(npcs, {
+        x = 87 * 8 + 4,
+        y = 41 * 8,
+        flp = false,
+        talks = false,
+        sprite = 125,
+        talk_sprite = 125,
+        id = ID_SAPLING_STORAGE,
+        flippable = false,
+        int = 0 -- interaction count
+    })
+    movenpc(SQUIRREL, 89, 41)
+end
+
+function post_cloud_dialogues_squirrel_setup()
+    mset(106, 40, 0)
+    SQUIRREL.task = task_goto(SQUIRREL.x - 16, SQUIRREL.y, function(e)
+        return task_goto(e.x, e.y + 64, function()
+            e.x = -16
+        end, 2)
+    end, 2)
+end
+
+function post_cloud_dialogues_setup()
+    say(MAYOR, dialoguem_r22, function()
+        stage_scene_started = true
+        mset(101, 40)
+        mset(102, 40)
+        mset(106, 42)
+        mset(101, 42)
+        mset(106, 44)
+        mset(101, 44)
+
+        -- wolfs
+        ntw = function(e)
+            return task_goto(99*8, 44*8, function(e)
+                return task_goto(99*8, 40*8, function(e)
+                    return task_goto(94*8, 40*8, function(e)
+                        movenpc(WOLF1, 83, 43)
+                        movenpc(WOLF2, 92, 43)
+                    end)
+                end)
+            end)
+        end
+        WOLF1.task = task_goto(WOLF1.x + 16, WOLF1.y, ntw)
+        WOLF2.task = task_goto(WOLF2.x - 16, WOLF2.y, ntw)
+
+        MAYOR.task = task_goto(109*8, 35*8, function(e)
+            return task_goto(109*8, 42*8, function(e)
+                return task_goto(109*8, 42*8, function(e)
+                    return task_goto(107*8, 42*8, function(e)
+                        local t = task_goto(104*8, 42*8, function(e)
+                            return task_goto(104*8, 49*8)
+                        end)
+                        RED_CLOAK.task = t
+                        return t
+                    end)
+                end)
+            end)
+        end)
+
+        RABBIT.task = task_goto(RABBIT.x + 16, RABBIT.y, function(e)
+            return task_goto(103*8, 48*8, function(e)
+                return nil
+            end)
+        end)
+
+        BEAVER.task = task_goto(95*8, 40*8, function(e)
+            HEDGEHOG.flp = true
+            return task_goto(100*8, 40*8, function(e)
+                return task_goto(100*8, 38*8, function(e)
+                    HEDGEHOG.flp = false
+                    return task_goto(103*8, 38*8, function(e)
+                        HEDGEHOG.flp = true
+                        return task_goto(103*8, 40*8, function(e)
+                            local t = task_goto(99*8, 40*8, function(e)
+                                HEDGEHOG.flp = false
+                                return task_goto(95*8, 40*8, function(e)
+                                    HEDGEHOG.flippable = true
+                                    HEDGEHOG.flp = true
+                                    post_stage_setup()
+                                end)
+                            end)
+                            HEDGEHOG.flippable = false
+                            HEDGEHOG.task = t
+                            return t
+                        end)
+                    end)
+                end)
+            end)
+        end)
+    end)
+end
+
 function post_cloud_cutscene_dialogues()
     say(RABBIT, dialogue_rabbit_r8, function()
         say(RED_CLOAK, dialogue_redcloak_r8, function()
@@ -31,8 +158,9 @@ function post_cloud_cutscene_dialogues()
                                                     say(WOLF1, dialogue_wolf1_r18, function()
                                                         say(WOLF2, dialogue_wolf2_r19, function()
                                                             say(MAYOR, dialogue_mayor_r20, function()
+                                                                post_cloud_dialogues_squirrel_setup()
                                                                 say(SQUIRREL, dialogue_squirrel_r21, function()
-
+                                                                    post_cloud_dialogues_setup()
                                                                 end)
         													end)
         												end)

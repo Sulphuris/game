@@ -82,9 +82,6 @@ function player_ctrl()
   guide_declared = true
   return
  end
- if teleportation != nil or (watertreatments_stage > 0 and watertreatments_stage < WT_FIN) then
-  return
- end
 
  if mayor_walking then
   MAYOR.x -= 1.8
@@ -96,6 +93,28 @@ function player_ctrl()
   if player.y + 8 > MAYOR.y and player.y < MAYOR.y + 8 then
    player.y -= 2
   end
+  return
+ end
+
+ for e in all(npcs) do
+     local t = e.task
+     if t != nil then
+         local freq = 1
+         if t.freq != nil then freq = t.freq end
+         for i = 1, freq do
+             t.act(e)
+             if t.done(e) then
+                if t.aft != nil then
+                    e.task = t.aft(e)
+                else
+                    e.task = nil
+                end
+             end
+         end
+     end
+ end
+
+ if teleportation != nil or (watertreatments_stage > 0 and watertreatments_stage < WT_FIN) or (stage_scene_started and not stage_scene_finished) then
   return
  end
 

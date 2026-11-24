@@ -219,7 +219,7 @@ dialoguesmartrock = {
  "the rock will now study\nliterature and cookery.",
 }
 dialogueverysmartrock = {
- "the rock studies hard. cafe's host is very proud of it.",
+ "the rock studies hard.\ncafe's host is very proud of\nit.",
 }
 
 dialoguemenu = {
@@ -464,4 +464,7 @@ dialogue_mayor_r20 = {
 }
 dialogue_squirrel_r21 = {
  "woooooooooooooooooooooooooo\nooooooooooooooooooooooooooo\nooooooooooooooooooooooooooo\nooooooooooooooooooooooooooo"
+}
+dialoguem_r22 = {
+    "well, let's get to work."
 }
