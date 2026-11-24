@@ -69,6 +69,7 @@ ID_WATERROCK = 19
 ID_SQUIRREL = 20
 ID_RAT = 21
 ID_SAPLING_STORAGE = 22
+ID_MARK = 23
 
 speakers = {}
 
@@ -93,189 +94,76 @@ WT_FIN = 10
 
 -- add wolfs
 npcas[5] = function(x, y)
-    WOLF1 = {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 5,
-        talk_sprite = 6,
-        id = ID_WOLF1,
-        flippable = true,
-        snd = {27, 28},
-        int = 0 -- interaction count
-    }
+    WOLF1 = npc_ctor(x, y, false, 5, 6, ID_WOLF1, true, {27, 28})
     return WOLF1
 end
 npcas[6] = function(x, y)
-    WOLF2 = {
-        x = x * 8,
-        y = y * 8,
-        flp = true,
-        talks = false,
-        sprite = 5,
-        talk_sprite = 6,
-        id = ID_WOLF2,
-        flippable = true,
-        snd = {27, 28},
-        int = 0 -- interaction count
-    }
+    WOLF2 = npc_ctor(x, y, true, 5, 6, ID_WOLF2, true, {27, 28})
     return WOLF2
 end
 -- add mayor
 npcas[32] = function(x, y)
-    MAYOR = {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 32,
-        talk_sprite = 33,
-        id = ID_MAYOR,
-        flippable = true,
-        snd = {17, 18, 19},
-        int = 0 -- interaction count
-    }
+    MAYOR = npc_ctor(x, y, false, 32, 33, ID_MAYOR, true, {17, 18, 19})
     return MAYOR
 end
 -- rabbit
 npcas[21] = function(x, y)
-    RABBIT = {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 21,
-        talk_sprite = 22,
-        id = ID_RABBIT,
-        flippable = true,
-        snd = {8, 10},
-        int = 0 -- interaction count
-    }
+    RABBIT = npc_ctor(x, y, false, 21, 22, ID_RABBIT, true, {8, 10})
     return RABBIT
 end
 -- hedgehog
 npcas[19] = function(x, y)
-    HEDGEHOG = {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 19,
-        talk_sprite = 20,
-        id = ID_HEDGEHOG,
-        flippable = true,
-        snd = {14, 15},
-        int = 0 -- interaction count
-    }
+    HEDGEHOG = npc_ctor(x, y, false, 19, 20, ID_HEDGEHOG, true, {14, 15})
     return HEDGEHOG
 end
 
 -- beaver
 npcas[35] = function(x, y)
-    BEAVER = {
-        x = x * 8,
-        y = y * 8,
-        flp = true,
-        talks = false,
-        sprite = 35,
-        talk_sprite = 36,
-        id = ID_BEAVER,
-        flippable = true,
-        snd = {9, 16},
-        int = 0 -- interaction count
-    }
+    BEAVER = npc_ctor(x, y, false, 35, 36, ID_BEAVER, true, {9, 16})
     return BEAVER
 end
 -- red_cloak
 npcas[16] = function(x, y)
-    RED_CLOAK = {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 16,
-        talk_sprite = 17,
-        id = ID_REDCLOAK,
-        flippable = true,
-        snd = {11, 13},
-        int = 0 -- interaction count
-    }
+    RED_CLOAK = npc_ctor(x, y, false, 16, 17, ID_REDCLOAK, true, {11, 13})
     return RED_CLOAK
 end
 -- host
 npcas[34] = function(x, y)
-    return {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 34,
-        talk_sprite = 34,
-        id = ID_HOST,
-        flippable = false,
-        int = 0 -- interaction count
-    }
+    return npc_ctor(x, y, false, 34, 34, ID_HOST, false)
 end
 -- rockslot
 npcas[23] = function(x, y)
-    return {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 23,
-        talk_sprite = 23,
-        id = ID_ROCKSLOT,
-        flippable = false,
-        int = 0 -- interaction count
-    }
+    return npc_ctor(x, y, false, 23, 23, ID_ROCKSLOT, false)
 end
 
 -- shroom inside the mountain
 npcas[97] = function(x, y)
-    return {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 97,
-        talk_sprite = 97,
-        id = ID_SHROOM,
-        flippable = false,
-        int = 0 -- interaction count
-    }
+    return npc_ctor(x, y, false, 97, 97, ID_SHROOM, false)
 end
 npcas[80] = function(x, y)
-    return {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 80,
-        talk_sprite = 80,
-        id = ID_WATERTREATMENTS,
-        flippable = false,
-        int = 0 -- interaction count
-    }
+    return npc_ctor(x, y, false, 80, 80, ID_WATERTREATMENTS, false)
 end
 
 -- squirrel
 
 npcas[52] = function(x, y)
-    SQUIRREL = {
+    SQUIRREL = npc_ctor(x, y, false, 52, 53, ID_SQUIRREL, true, {25, 26})
+    return SQUIRREL
+end
+
+function npc_ctor(x, y, flp, sprite, talk_sprite, id, flippable, snd)
+    return {
         x = x * 8,
         y = y * 8,
-        flp = false,
+        flp = flp,
         talks = false,
-        sprite = 52,
-        talk_sprite = 53,
-        id = ID_SQUIRREL,
-        flippable = true,
-        snd = {25, 26},
+        sprite = sprite,
+        talk_sprite = talk_sprite,
+        id = id,
+        flippable = flippable,
+        snd = snd,
         int = 0 -- interaction count
     }
-    return SQUIRREL
 end
 
 function _init()
@@ -285,7 +173,8 @@ function _init()
         flp = false,
         moving = false,
         dir = right,
-        rock = false
+        rock = false,
+        seedling = false,
     }
     npcs = {}
     stoppers = {}
@@ -323,6 +212,20 @@ function _init()
         dy = 6 * 8,
         x = 119 * 8,
         y = 3 * 8 + 2,
+    })
+
+    -- regular cave doors
+    add(doors, {
+        x = 7 * 8,
+        y = 33 * 8 + 2,
+        dx = 7 * 8,
+        dy = 28 * 8,
+    })
+    add(doors, {
+        dx = 7 * 8,
+        dy = 34 * 8,
+        x = 7 * 8,
+        y = 29 * 8 + 2,
     })
 
     --poke(0x5f34, 2)

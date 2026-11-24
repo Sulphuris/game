@@ -198,6 +198,11 @@ function drawmap(x, y)
 				spr(43, pgx + 1, pgy - 8 + ps-3,
 					1, 1, false)
 			end
+			if player.seedling then
+				ps += 2
+				spr(124, pgx + 1, pgy - 8 + ps-3,
+					1, 1, false)
+			end
 
 			spr(ps, pgx, pgy,
 				1, 1, player.flp)

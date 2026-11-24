@@ -121,6 +121,10 @@ dialoguewolfs = {
 dialoguewolfs2 = {
  "investigation is underway,\nall suspects detained.",
 }
+dialoguewolfs = {
+ "now we're guarding the box\nof seedlings.",
+ "no one shall pass."
+}
 dialoguewolfs_rock = {
  "a rock?",
  "stop everything.\nwe're blocking the\ngovernment with this one."
@@ -420,7 +424,7 @@ dialoguerabbit_r4 = {
  "what?",
 }
 dialoguem_r5 = {"when a cloud flies near the\nforest, first thing is sees\nis that scarecrow."}
-dialoguem_r6 = {"so it gets scared and flies\nsomewhere else."}
+dialoguem_r6 = {"so the ones, you know, responsible for weather, get scared and the cloud flies somewhere else."}
 dialoguem_r7 = {"must be a very convincing\nscarecrow, given that every\nsingle cloud avoided it so\nfar..."}
 dialogue_rabbit_r8 = {"holy cow are you serious?"}
 dialogue_redcloak_r8 = {"so what should we do?.. if\nthe trees are the\nproblem?.. in a forest?"}
@@ -467,4 +471,48 @@ dialogue_squirrel_r21 = {
 }
 dialoguem_r22 = {
     "well, let's get to work."
+}
+
+dialogue_squirrel_postm = {
+    "after discussing the deal\ni realized that seedlings\nare much faster and easier\nto sell-",
+    "i mean to plant. faster and\neasier to plant."
+}
+dialogue_squirrel_postm2 = {
+    "oh, and you can help, too!\njust take a seedling from\nthis box and ask the mayor\nwhere to plant it."
+}
+
+dialoguesquirrel_seedling = {
+ "err, you should rather ask\nthe mayor where to plant\nthose.",
+ "(i'm not the mayor).",
+ "i think he is somewhere\nsouth of the stage."
+}
+dialoguestor = {
+    "a box filled with yellow\nspruce seedlings.",
+    "the backside says\n\"oranges\".",
+    "you take one seedling."
+}
+dialoguestor_back = {
+    "you looked thoughtfully at\nthe box, imbued with all\nits thoughts and concerns,\nexchanged opinions and-",
+    "put the seedling back."
+}
+
+dialoguem_postm1 = {
+    "we made a map of the places\nwhere yellow seedlings\nshould be planted to create\nan adequate pattern.",
+    "but we realized that it was\ninconvenient, so we just,\nerr, marked the places with\nred 'x's on the ground.",
+    "all of which just\nconveniently happen to be\nin a thicket to the left\nfrom hence.",
+    "how very convenient\neverything is now."
+}
+dialoguem_postm2 = {
+    "also i just noticed that my\ncomprehensive plan didn't\nmanage to include what do i\ndo with that swamp.",
+    "well, that's irrelevant.\njust thinking aloud."
+}
+dialogue_redcloak_postm = {
+    "please be careful, our\nbudget is limited.",
+    "...well, it is now."
+}
+dialogue_redcloak_postm2 = {
+    "the whole business thing\nseemingly wasn't prepared\nfor such a scale..."
+}
+dialoguemark = {
+    "a mark indicating where a\nseedling should be planted."
 }

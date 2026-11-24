@@ -47,6 +47,7 @@ function task_goto(x, y, aft, freq)
 end
 
 function post_stage_setup()
+    if stage_scene_finished then return end
     stage_scene_finished = true
     add(npcs, {
         x = 87 * 8 + 4,
@@ -59,7 +60,48 @@ function post_stage_setup()
         flippable = false,
         int = 0 -- interaction count
     })
+    mset(88, 41, solidbg)
+    mset(87, 41, solidbg)
     movenpc(SQUIRREL, 89, 41)
+    movenpc(MAYOR, 106, 49)
+    movenpc(RED_CLOAK, 107, 50)
+    speakers[ID_MAYOR] = function(e)
+     -- it's easier to replace the function completely at this point lmao
+        local dial = dialoguem_postm1
+        if e.int > 0 then
+            dial = dialoguem_postm2
+        end
+        say(e, dial)
+    end
+    mark_plantable(80, 51)
+    mark_plantable(56, 53)
+    mark_plantable(62, 55)
+    mark_plantable(52, 50)
+    mark_plantable(58, 51)
+    mark_plantable(65, 59)
+    mark_plantable(72, 53)
+    mark_plantable(66, 51)
+    mark_plantable(63, 54)
+end
+
+total_marks = 0
+total_planted = 0
+
+function mark_plantable(x, y)
+    local npc = {
+        x = x * 8,
+        y = y * 8,
+        flp = false,
+        talks = false,
+        sprite = 114,
+        talk_sprite = 114,
+        id = ID_MARK,
+        flippable = false,
+        snd = nil,
+        int = 0 -- interaction count
+    }
+    total_marks += 1
+    add(npcs, npc)
 end
 
 function post_cloud_dialogues_squirrel_setup()

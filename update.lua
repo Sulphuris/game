@@ -259,7 +259,6 @@ wolfint = 0
 lastanecdot = 0
 
 speakers[ID_MAYOR] = function(e)
-
  local dial = dialoguem1
 
  if e.int > 0 then
@@ -341,10 +340,14 @@ speakers[ID_WOLF1] = function(e)
   dial = dialoguewolfs2
  end
 
+ if stage_scene_finished then
+  dial = dialoguewolfs
+ end
+
  wolfint += 1
 
  say(e, dial, function()
-  e.flp = e.id == ID_WOLF2
+  e.flp = (e.id == ID_WOLF2) != stage_scene_finished
  end)
 end
 
@@ -464,6 +467,17 @@ speakers[ID_REDCLOAK] = function(e)
   if e.int > 0 then
    dial = dialogueredcloak2_tree
   end
+
+ if stage_scene_finished then
+  dial = dialogue_redcloak_postm
+  if e.int > 0 then
+   dial = dialogue_redcloak_postm2
+  end
+
+--   if player.seedling then
+--    dial = dialoguesquirrel_seedling
+--   end
+ end
 
   say(e, dial, function()
    e.flp = true
@@ -653,6 +667,17 @@ speakers[ID_SQUIRREL] = function(e)
   dial = dialoguesquirrel_rock
  end
 
+ if stage_scene_finished then
+  dial = dialogue_squirrel_postm
+  if e.int > 0 then
+   dial = dialogue_squirrel_postm2
+  end
+
+  if player.seedling then
+   dial = dialoguesquirrel_seedling
+  end
+ end
+
  say(e, dial)
 end
 
@@ -673,6 +698,39 @@ speakers[ID_RAT] = function(e)
  say(e, dial, function()
   e.flp = false
  end)
+end
+
+speakers[ID_SAPLING_STORAGE] = function(e)
+ local dial = dialoguestor
+ if player.seedling then
+  dial = dialoguestor_back
+  player.seedling = false
+  sfx(23)
+ else
+  if total_planted >= total_marks then
+    dial = {"the box is empty."}
+  else
+    if e.int > 0 then dial = {dialoguestor[#dialoguestor]} end
+    player.seedling = true
+    sfx(22)
+  end
+ end
+ say(e, dial)
+end
+
+speakers[ID_MARK] = function(e)
+    if e.sprite == 124 then
+        return
+    end
+ local dial = dialoguemark
+ if player.seedling then
+    player.seedling = false
+    total_planted += 1
+    dial = {"seedling planted: "..total_planted.."/"..total_marks}
+    e.sprite = 124
+    e.talk_sprite = 124
+ end
+ say(e, dial)
 end
 
 function speak_by_e(e)
