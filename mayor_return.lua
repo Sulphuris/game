@@ -1,5 +1,5 @@
 function mayor_return_setup()
-	mayor_returned = true
+	MRET = true
 	MAYOR.talks = false
 	MAYOR.x = 103 * 8 + 4
 	MAYOR.y = 35 * 8 - 1
@@ -47,8 +47,8 @@ function task_goto(x, y, aft, freq)
 end
 
 function post_stage_setup()
-    if stage_scene_finished then return end
-    stage_scene_finished = true
+    if SSF then return end
+    SSF = true
     add(npcs, {
         x = 87 * 8 + 4,
         y = 41 * 8,
@@ -71,23 +71,25 @@ function post_stage_setup()
         if e.int > 0 then
             dial = dialoguem_postm2
         end
-        say(e, dial)
-    end
-    mark_plantable(80, 51)
-    mark_plantable(56, 53)
-    mark_plantable(62, 55)
-    mark_plantable(52, 50)
-    mark_plantable(58, 51)
-    mark_plantable(65, 59)
-    mark_plantable(72, 53)
-    mark_plantable(66, 51)
-    mark_plantable(63, 54)
 
-    cool_seedling(70, 61)
-    cool_seedling(65, 55)
-    cool_seedling(51, 52)
-    cool_seedling(60, 54)
-    cool_seedling(61, 53)
+        if CTSU then dial = {"being a mayor is kind of\neasier than i expected.", "all you need to do is tell\npeople common sense.", "such as the fact that\nweather curators observe us\nfrom above."} end
+        say(e, dial, function() e.flp = not CTSU end)
+    end
+    mp(80, 51)
+    mp(56, 53)
+    mp(62, 55)
+    mp(52, 50)
+    mp(58, 51)
+    mp(65, 59)
+    mp(72, 53)
+    mp(66, 51)
+    mp(63, 54)
+
+    mp(70, 61, 124)
+    mp(65, 55, 124)
+    mp(51, 52, 124)
+    mp(60, 54, 124)
+    mp(61, 53, 124)
 
 
     movenpc(BEAVER, 71, 61)
@@ -96,12 +98,12 @@ function post_stage_setup()
     BEAVER.flippable = false
     HEDGEHOG.flippable = false
 
-    cool_seedling(53, 47)
-    cool_seedling(56, 46)
-    cool_seedling(55, 45)
-    cool_seedling(58, 46)
-    cool_seedling(62, 47)
-    cool_seedling(59, 44)
+    mp(53, 47, 124)
+    mp(56, 46, 124)
+    mp(55, 45, 124)
+    mp(58, 46, 124)
+    mp(62, 47, 124)
+    mp(59, 44, 124)
     RABBIT.flp = true
     movenpc(RABBIT, 54, 47)
 end
@@ -121,24 +123,12 @@ function cool_seedling(x, y)
     })
 end
 
-total_marks = 0
+total_marks = 9
 total_planted = 0
 
-function mark_plantable(x, y)
-    local npc = {
-        x = x * 8,
-        y = y * 8,
-        flp = false,
-        talks = false,
-        sprite = 114,
-        talk_sprite = 114,
-        id = ID_MARK,
-        flippable = false,
-        snd = nil,
-        int = 0 -- interaction count
-    }
-    total_marks += 1
-    add(npcs, npc)
+function mp(x,y,s)
+ add(npcs,{x=x*8,y=y*8,flp=false,talks=false,sprite=s or 114,
+           talk_sprite=s or 114,id=ID_MARK,flippable=false,int=0})
 end
 
 function post_cloud_dialogues_squirrel_setup()

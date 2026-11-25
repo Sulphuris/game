@@ -1,36 +1,22 @@
-summer = {
-    prim = 11,
-    sec = 3
-};
-
-autumn = {
-    prim = 9,
-    sec = 10,
-}
-
-winter = {
-    prim = 12,
-    sec = 1,
-}
-
-spring = {
-    prim = 14,
-    sec = 2,
-}
-
-themes = {
-    summer, summer, summer, summer,
-    summer, summer, summer, summer,
-
-    summer, summer, summer, summer,
-    summer, summer, summer, summer,
-
-    summer, summer, summer, summer,
-    summer, summer, summer, summer,
-
-    summer, summer, summer, summer,
-    summer, summer, summer, summer,
-}
+-- summer = {
+--     prim = 11,
+--     sec = 3
+-- };
+--
+-- autumn = {
+--     prim = 9,
+--     sec = 10,
+-- }
+--
+-- winter = {
+--     prim = 12,
+--     sec = 1,
+-- }
+--
+-- spring = {
+--     prim = 14,
+--     sec = 2,
+-- }
 
 height = 512
 width = 512
@@ -81,14 +67,14 @@ govblocked = false
 slotfilled = false
 hostsatisfied = false
 watertreatmentsoff = false
-watertreatments_stage = 0
+wtst = 0
 snowscene_played = false
 post_snowflakes_beaver_talked = false
-mayor_walking = false
-mayor_returned = false
+MWALK = false
+MRET = false
 mrt_played = false
 stage_scene_started = false
-stage_scene_finished = false
+SSF = false
 
 WT_FIN = 10
 
@@ -182,7 +168,7 @@ function _init()
     particles = {}
     updates = 0
     gamestate = 0
-    playerarrived = 0
+    PARR = 0
 
     sfx(3, 0)
 
@@ -237,7 +223,6 @@ function _init()
             --mset(x, y, 49)
             npca = npcas[til]
             if npca != nil then
-                printh(""..til, "aaa")
                 if til != 80 then
                  mset(x, y, solidbg)
                 end
@@ -274,12 +259,12 @@ function _init()
     -- debug
     lasttx = arrivelim
     guide_declared = true
-    playerarrived = 1
+    PARR = 1
     player.x = 96 * 8
     player.y = 41 * 8
     player.rock = false
     sfx(-1, 0)
-    watertreatments_stage = 10
+    wtst = 10
     ssetup()
     snowscene_played = true
     mset(91, 27, 0)
@@ -292,6 +277,9 @@ function _init()
     say(SQUIRREL, dialogue_squirrel_r21, function()
         post_cloud_dialogues_setup()
     end)
+    add_rat()
+    total_marks = 0
+--     la_fin()
     --gamestate = 3
     --cloud_cutscene_dialogues()
     -- end debug

@@ -11,6 +11,8 @@ function _draw()
 	-- snowflakes scene
 	elseif gamestate == 3 then
 		drawcloudscene()
+	elseif gamestate == 4 then
+		cls(7)
 	end
 
 
@@ -33,49 +35,53 @@ function drawmap(x, y)
 
 	local sid = (mx/16) + my/2;
 
-	if sid != 13 and specialremovalpending then
+	if sid != 13 and RSP then
 	mset(84, 29, 0)
-	specialremovalpending = false
+	RSP = false
 	end
-	local theme = themes[sid+1]
-
-	pal(3, theme.sec)
-	pal(11, theme.prim)
-	if sid == 21 or sid == 22 or sid == 18 then
-		pal(2, 4)
-		pal(8, 9)
-		pal(14, 2)
-		pal(10, 8)
-	end
-	if sid == 31 or sid == 23 then
-		pal(2, 1)
-	end
-	if sid == 7 or sid == 15 then
-		pal(5, 1)
-		if watertreatments_stage == 1 then
-			pal(12, 1)
-		end
-		if watertreatments_stage == 7 then
-			pal(2, 1)
-			pal(8, 2)
-		end
-		if watertreatments_stage == 8 then
-			pal(2, 13)
-			pal(8, 14)
-		end
-		if watertreatments_stage >= 9 then
-			pal(2, 12)
-			pal(8, 6)
-		end
-	--if watertreatments_stage >= 10 then
-	--	pal(2, 6)
-	--	pal(8, 13)
-	--end
-	end
+-- 	local theme = summer
+--
+-- 	pal(3, theme.sec)
+-- 	pal(11, theme.prim)
+-- 	if sid == 21 or sid == 22 or sid == 18 then
+-- 		pal(2, 4)
+-- 		pal(8, 9)
+-- 		pal(14, 2)
+-- 		pal(10, 8)
+-- 	end
+-- 	if sid == 31 or sid == 23 then
+-- 		pal(2, 1)
+-- 	end
+-- 	if sid == 7 or sid == 15 then
+-- 		pal(5, 1)
+-- 		if wtst == 1 then
+-- 			pal(12, 1)
+-- 		end
+-- 		if wtst == 7 then
+-- 			pal(2, 1)
+-- 			pal(8, 2)
+-- 		end
+-- 		if wtst == 8 then
+-- 			pal(2, 13)
+-- 			pal(8, 14)
+-- 		end
+-- 		if wtst >= 9 then
+-- 			pal(2, 12)
+-- 			pal(8, 6)
+-- 		end
+-- 	--if wtst >= 10 then
+-- 	--	pal(2, 6)
+-- 	--	pal(8, 13)
+-- 	--end
+-- 	end
+pals={[21]={2,4,8,9,14,2,10,8},[22]={2,4,8,9,14,2,10,8},
+      [18]={2,4,8,9,14,2,10,8},[31]={2,1},[23]={2,1}}
+local p=pals[sid]
+if p then for i=1,#p,2 do pal(p[i],p[i+1]) end end
 
 	local ox = 0
 	local oy = 0
-	if watertreatments_stage > 3 and watertreatments_stage < 6 then
+	if wtst > 3 and wtst < 6 then
 		ox += rnd(2)
 		oy += rnd(2)
 	end
@@ -184,7 +190,7 @@ function drawmap(x, y)
 
 	if gamestate == 1 then
 
-		if playerarrived == 1 then
+		if PARR == 1 then
 			local ps = 1
 			if player.moving then
 				if flr(updates/4) % 2 == 0 then
@@ -193,16 +199,18 @@ function drawmap(x, y)
 			end
 			local pgx = cx%128 - 4 + ox
 			local pgy = cy%128 - 4 + oy
-			if player.rock then
-				ps += 2
-				spr(43, pgx + 1, pgy - 8 + ps-3,
-					1, 1, false)
-			end
-			if player.seedling then
-				ps += 2
-				spr(124, pgx + 1, pgy - 8 + ps-3,
-					1, 1, false)
-			end
+-- 			if player.rock then
+-- 				ps += 2
+-- 				spr(43, pgx + 1, pgy - 8 + ps-3,
+-- 					1, 1, false)
+-- 			end
+-- 			if player.seedling then
+-- 				ps += 2
+-- 				spr(124, pgx + 1, pgy - 8 + ps-3,
+-- 					1, 1, false)
+-- 			end
+            local hold = player.rock and 43 or player.seedling and 124
+            if hold then ps+=2; spr(hold,pgx+1,pgy-8+ps-3,1,1,false) end
 
 			spr(ps, pgx, pgy,
 				1, 1, player.flp)
@@ -217,10 +225,10 @@ function drawmap(x, y)
 			if xx < 20 then
 				lasttx += 3
 			elseif xx < 25 then
-				if not arrivalsoundplayed then
+				if not ASP then
 					sfx(-1, 0)
 					sfx(1)
-					arrivalsoundplayed = true
+					ASP = true
 				end
 				lasttx += 2
 			elseif xx < 30 then
@@ -242,7 +250,7 @@ function drawmap(x, y)
 					sprite = 15
 				}
 				add(npcs, npc)
-				playerarrived = 1
+				PARR = 1
 				sfx(2)
 				return
 			end
@@ -275,7 +283,7 @@ function drawmap(x, y)
 		if teleportation_stage >= 100 then
 			player.x = teleportation.dx
 			player.y = teleportation.dy
-			if not snowscene_played and watertreatments_stage >= WT_FIN then
+			if not snowscene_played and wtst >= WT_FIN then
 				snowscene_played = true
 				gamestate = 2
 			end
@@ -291,10 +299,10 @@ function drawmap(x, y)
 			teleportation_stage = 0
 		end
 	end
-	ptext("screen "..sid, 0, 0, 7)
-
-	ptext("s "..teleportation_stage, 0, 8, 7)
-	ptext("w "..watertreatments_stage, 0, 16, 7)
+-- 	ptext("screen "..sid, 0, 0, 7)
+--
+-- 	ptext("s "..teleportation_stage, 0, 8, 7)
+-- 	ptext("w "..wtst, 0, 16, 7)
 	end
 
 

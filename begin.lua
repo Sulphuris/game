@@ -10,11 +10,11 @@ function drawtree(tx, ty)
 end
 
 
-function drawgrass(tx, ty)
-    local tx = (tx-lasttx)%146-8
-
-    spr(30, tx, ty, 1, 1)
-end
+-- function drawgrass(tx, ty)
+--     local tx = (tx-lasttx)%146-8
+--
+--     spr(30, tx, ty, 1, 1)
+-- end
 
 speedmod = 1
 lastx = 0
@@ -125,4 +125,4 @@ function pltctrlbegin()
     end
 end
 
-arrivalsoundplayed = false
+ASP = false

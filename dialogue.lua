@@ -360,7 +360,8 @@ dialoguerat3 = {
  "and how did this turn out?\nthey're still hoping for\nhim to return and fix\neverything.",
  "you think they forgot\nanother option? i still got\nthe second place. i know\nhow to fix things.",
  "and unlike him i am\nactually present.",
- "but they will unite around\nanyone to not let a rat be\nany kind of authority."
+ "but they will unite around\nanyone to not let a rat be\nany kind of authority.",
+ "even if that someone\ndoesn't exist."
 }
 
 dialoguerat4 = {
@@ -524,4 +525,54 @@ dialoguerabbit_postm2 = {
     "it's alright, it's alright.\nit'll finally snow soon...",
     "and i'll become\ninvisible...",
     "and i'll become\ninvisible!!!!!!!!"
+}
+dialoguerabbit_fin = {
+    "phew, looks like we've made\nit in time...",
+    "i wouldn't be able to do\nany more."
+}
+dialoguerabbit_fin2 = {
+    "although thinking about it,\nwe did plant them, but they\nwon't have time to grow\nbefore christmas!",
+    "so who was that all for?"
+}
+
+dialogueredcloak_fin = {
+    "the snow might not manage\nto reach us before next\nyear, yet i feel so\nrelived now."
+}
+
+dialoguerabbit_fin_prc = {
+    "yeah",
+     "i can already picture\nmyself telling my\ngrandchildren:",
+     "\"back in year 27, we didn't\nget any snow because the\nmayor of our forest planted\ntrees of a different color-",
+     "arranged in the shape of a\nradiation hazard symbol,\nand the clouds were afraid\nof getting contaminated-",
+     "with radiation.\"",
+     --"damn the more i think about\nit the less sense it makes."
+}
+
+dialoguebeaver_fin = {
+    "finally, no more anomalies.\nthe mayor returned, and no\none even tried to overthrow\nthe government."
+}
+dialoguebeaver_fin2 = {
+    "maybe the next year has\nsome perspectives."
+}
+dialoguehedgehog_fin = {
+    "well i don't know.",
+    "we did all that to have\nsome snow for christmas",
+    "and in the end the snow\njust won't have time to\nfall."
+}
+dialoguebeaver_fin3 = {
+    "you cannot simply undo the\nconsequences of others'\nactions by taking new\nactions of your own...",
+    "but we did our best.",
+    "at least life is calmer\nnow, no conspiracies..."
+}
+dialoguehedgehog_fin2 = {
+    "well i don't know about\nthat either",
+    "after all...",
+    "what if it's a fake mayor\nand it's all a conspiracy\nto overthrow the\ngovernment???"
+}
+dialoguebeaver_fin4 = {
+--     "\|f.\|h_\|f.",
+    "\027_\027",
+}
+dialoguehedgehog_fin3 = {
+    "oh wait the totally real\nmayor is about to say\nsomething epic!"
 }

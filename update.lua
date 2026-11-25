@@ -2,13 +2,13 @@ function _update()
  if gamestate == 0 then
   pltctrlbegin()
  elseif gamestate == 1 then
-  if playerarrived == 1 then
+  if PARR == 1 then
    player_ctrl()
   end
   update_water_treatments()
  elseif gamestate == 2 then
   updatesnowflakes()
- elseif gamestate == 3 then
+ elseif gamestate >= 3 then
   if speech == "" then
   elseif btnp(🅾️) then
    speech_press_c()
@@ -36,8 +36,8 @@ function update_water_treatments()
 
  local sid = (mx/16) + my/2;
 
- if watertreatments_stage == 0 or sid != 15 then return end
- if watertreatments_stage >= WT_FIN and updates % 10 == 0 then
+ if wtst == 0 or sid != 15 then return end
+ if wtst >= WT_FIN and updates % 10 == 0 then
   add(particles, {
    x = (4 + rnd(7)) * 8,
    y = (8 + rnd(6)) * 8,
@@ -47,8 +47,8 @@ function update_water_treatments()
   return
  end
  if updates % 50 == 0 then
- 	watertreatments_stage += 1
-    if watertreatments_stage == 2 then
+ 	wtst += 1
+    if wtst == 2 then
      mset(123, 19, 0)
      mset(124, 19, 0)
      mset(125, 19, 0)
@@ -57,10 +57,10 @@ function update_water_treatments()
      mset(125, 20, 0)
      mset(124, 21, 0)
     end
-    if watertreatments_stage == 4 then
+    if wtst == 4 then
      sfx(20)
     end
-    if watertreatments_stage == 6 then
+    if wtst == 6 then
      mset(123, 28, 80)
     end
  end
@@ -83,10 +83,10 @@ function player_ctrl()
   return
  end
 
- if mayor_walking then
+ if MWALK then
   MAYOR.x -= 1.8
   if MAYOR.x < 30*8 then
-   mayor_walking = false
+   MWALK = false
    mayor_return_setup()
   end
   MAYOR.talks = true
@@ -114,7 +114,7 @@ function player_ctrl()
      end
  end
 
- if teleportation != nil or (watertreatments_stage > 0 and watertreatments_stage < WT_FIN) or (stage_scene_started and not stage_scene_finished) then
+ if teleportation != nil or (wtst > 0 and wtst < WT_FIN) or (stage_scene_started and not SSF) then
   return
  end
 
@@ -128,10 +128,14 @@ function player_ctrl()
  x = player.x
  y = player.y
 
- if mayor_returned and sid == 22 and not mrt_played then
+ if MRET and sid == 22 and not mrt_played then
   player.moving = false
   mayor_return_setup2()
   return
+ end
+ if total_planted >= total_marks and sid == 20 and not CTSU then
+     CTSU = true
+     fin_setup()
  end
 
  local mv = false;
@@ -296,7 +300,7 @@ speakers[ID_MAYOR] = function(e)
   end
  end, 1, function()
   if e.int2 == 3 then
-   mayor_walking = true
+   MWALK = true
    mset(44, 8, 0)
   end
  end)
@@ -309,7 +313,7 @@ speakers[ID_SLED] = function(e)
 end
 
 speakers[ID_WOLF1] = function(e)
- if govblocked then
+ if not SSD and govblocked then
   say(e, dialoguewolfs_postrock, function()
    e.flp = e.id == ID_WOLF2
   end)
@@ -340,14 +344,17 @@ speakers[ID_WOLF1] = function(e)
   dial = dialoguewolfs2
  end
 
- if stage_scene_finished then
+ if SSF then
   dial = dialoguewolfs
  end
+
+ if CTSU then dial = {"there is nothing wrong\nabout this tree."} end
+
 
  wolfint += 1
 
  say(e, dial, function()
-  e.flp = (e.id == ID_WOLF2) != stage_scene_finished
+  if CTSU then e.flp = false else e.flp = (e.id == ID_WOLF2) != SSF end
  end)
 end
 
@@ -358,10 +365,15 @@ speakers[ID_GOVROCK] = function(e)
 end
 
 speakers[ID_RABBIT] = function(e)
- if stage_scene_finished then
+ if SSF then
   local dial = dialoguerabbit_postm1
 
   if e.int > 0 then dial = dialoguerabbit_postm2 end
+
+  if CTSU then
+   dial = dialoguerabbit_fin
+   if e.int > 0 then dial = dialoguerabbit_fin2 end
+  end
 
   say(e, dial, function()
    e.flp = true
@@ -396,7 +408,8 @@ gen_h = 0
 gen_b = 0
 
 speakers[ID_BEAVER] = function(e)
- if stage_scene_finished then
+ if CTSU then last_dialogue() return end
+ if SSF then
   local dial = {"a normal seedling."}
 
   if gen_h > 0 then if gen_h == 1 then
@@ -462,7 +475,8 @@ end
 inc_materials = false
 
 speakers[ID_HEDGEHOG] = function(e)
- if stage_scene_finished then
+ if CTSU then last_dialogue() return end
+ if SSF then
    local dial = {"cool seedling?"}
 
    if gen_b == 0 then
@@ -529,7 +543,7 @@ speakers[ID_REDCLOAK] = function(e)
    dial = dialogueredcloak2_tree
   end
 
- if stage_scene_finished then
+ if SSF then
   dial = dialogue_redcloak_postm
   if e.int > 0 then
    dial = dialogue_redcloak_postm2
@@ -539,6 +553,19 @@ speakers[ID_REDCLOAK] = function(e)
 --    dial = dialoguesquirrel_seedling
 --   end
  end
+
+
+  if CTSU then
+   dial = dialogueredcloak_fin
+   say(e, dial, function()
+    e.flp = true
+    RABBIT.flp = false
+    say(RABBIT, dialoguerabbit_fin_prc, function()
+        RABBIT.flp = true
+    end)
+   end)
+   return
+  end
 
   say(e, dial, function()
    e.flp = true
@@ -559,8 +586,6 @@ speakers[ID_REDCLOAK] = function(e)
    e.flp = false
   end)
  end
-
-
 end
 
 speakers[ID_HOST] = function(e)
@@ -630,7 +655,7 @@ speakers[ID_ROCKNEST] = function(e)
   say(e, dial, function()
    player.rock = true
    sfx(22)
-   specialremovalpending = true
+   RSP = true
    local t = mget(91, 27)
    if t == 43 then
     t = -1
@@ -698,7 +723,7 @@ speakers[ID_WATERTREATMENTS] = function(e)
    player.rock = false
    sfx(23)
    watertreatmentsoff = true
-   watertreatments_stage = 1
+   wtst = 1
    add(npcs, {
     x = e.x + 2,
     y = e.y + 1,
@@ -728,7 +753,7 @@ speakers[ID_SQUIRREL] = function(e)
   dial = dialoguesquirrel_rock
  end
 
- if stage_scene_finished then
+ if SSF then
   dial = dialogue_squirrel_postm
   if e.int > 0 then
    dial = dialogue_squirrel_postm2
@@ -738,6 +763,7 @@ speakers[ID_SQUIRREL] = function(e)
    dial = dialoguesquirrel_seedling
   end
  end
+ if CTSU then dial = {"my business's shares rose\nby 100 centimeters and\ncontinue to grow!", "are you into investments by\nany chance?"} end
 
  say(e, dial)
 end
