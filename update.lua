@@ -313,7 +313,7 @@ speakers[ID_SLED] = function(e)
 end
 
 speakers[ID_WOLF1] = function(e)
- if not SSD and govblocked then
+ if (not SSF) and govblocked then
   say(e, dialoguewolfs_postrock, function()
    e.flp = e.id == ID_WOLF2
   end)
@@ -345,7 +345,7 @@ speakers[ID_WOLF1] = function(e)
  end
 
  if SSF then
-  dial = dialoguewolfs
+  dial = dialoguewolfs_ssf
  end
 
  if CTSU then dial = {"there is nothing wrong\nabout this tree."} end
@@ -361,7 +361,8 @@ end
 speakers[ID_WOLF2] = speakers[ID_WOLF1]
 
 speakers[ID_GOVROCK] = function(e)
-  say(e, dialoguegovrock)
+    if not SSF then
+  say(e, dialoguegovrock) end
 end
 
 speakers[ID_RABBIT] = function(e)
@@ -372,7 +373,8 @@ speakers[ID_RABBIT] = function(e)
 
   if CTSU then
    dial = dialoguerabbit_fin
-   if e.int > 0 then dial = dialoguerabbit_fin2 end
+   if e.int == 1 then dial = dialoguerabbit_fin2
+   elseif e.int > 1 then dial = dialoguerabbit_fin3 end
   end
 
   say(e, dial, function()
@@ -555,6 +557,15 @@ speakers[ID_REDCLOAK] = function(e)
  end
 
 
+
+dialoguerabbit_fin_prc = {
+    "yeah",
+     "i can already picture\nmyself telling my\ngrandchildren:",
+     "\"back in year 27, we didn't\nget any snow because the\nmayor of our forest planted\ntrees of a different color-",
+     "arranged in the shape of a\nradiation hazard symbol,\nand the clouds were afraid\nof getting contaminated-",
+     "with radiation.\"",
+     --"damn the more i think about\nit the less sense it makes."
+}
   if CTSU then
    dial = dialogueredcloak_fin
    say(e, dial, function()
@@ -790,16 +801,21 @@ end
 speakers[ID_SAPLING_STORAGE] = function(e)
  local dial = dialoguestor
  if player.seedling then
-  dial = dialoguestor_back
-  player.seedling = false
-  sfx(23)
+  say(e, dialoguestor_back, function()
+    player.seedling = false
+    sfx(23)
+  end)
+  return
  else
   if total_planted >= total_marks then
     dial = {"the box is empty."}
   else
     if e.int > 0 then dial = {dialoguestor[#dialoguestor]} end
-    player.seedling = true
-    sfx(22)
+    say(e, dial, function()
+     player.seedling = true
+     sfx(22)
+    end)
+    return
   end
  end
  say(e, dial)
@@ -816,6 +832,57 @@ speakers[ID_MARK] = function(e)
     dial = {"seedling planted: "..total_planted.."/"..total_marks}
     e.sprite = 124
     e.talk_sprite = 124
+ end
+ say(e, dial)
+end
+
+
+function hint()
+    local is = "i see... i see..."
+    if total_planted >= total_marks  then
+        if RAT.e == 0 then
+            return {is, "go right, right, the mountain ahead.", "or right just once, the celebration you deserve.", "take any road you want."}
+        else
+            return {"phew... enough of these predictions.", "my horizon is limited to this year.", "what will happen next... is yet to be determined.", "...", "it’s tough having a birthday on the same day as christmas."}
+        end
+        end
+    if mrt_played then
+        return {is, "master finding red crosses and you can have your celebration.", "it's not a secret to anyone."}
+        end
+    if MRET then
+        return {is, "meet the young man at the stage.", "the whole forest knows about this."}
+        end
+    if post_snowflakes_beaver_talked then
+        return {is, "meet the young man at the lake.", "there is only one road."}
+        end
+    if post_snowflakes_beaver_talked then
+        return {is, "meet the young man at the lake.", "there is only one road."}
+        end
+    if snowscene_played then
+        return {is, "every road leads to a tree.", "take any road you want."}
+        end
+    if player.rock then
+        return {is, "show this to the cafe's host.", "it's a secret to everybody."}
+        end
+    if mget(91, 27) != 41 then
+        return {is, "snow likes fog.", "secret is in water procedures.", "show this to the river."}
+        end
+    return {is, "go right, right, the mountain ahead.", "secret is in the old rocks.", "take any road you want."}
+end
+
+speakers[ID_DEDIK] = function(e)
+ local dial = {"no, i wear triangle hat not because i'm a wizard.", "it's just my birthday!"}
+ if e.int == 1 then
+     dial = {"i see... i see... you're walking...", "walking through a dark forest...", "and you get lost! oh, the horror!",
+     "i can't watch, this is too much for me.", "if you reach this part, please come here! and i will try to enlighten your path."}
+ elseif e.int > 1 then
+    dial = hint()
+ else
+  say(e, dial, function()
+      sfx(33)
+        say(e, "but, that doesn't mean that i can't see the future.")
+  end)
+  return
  end
  say(e, dial)
 end

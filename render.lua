@@ -43,41 +43,41 @@ function drawmap(x, y)
 --
 -- 	pal(3, theme.sec)
 -- 	pal(11, theme.prim)
--- 	if sid == 21 or sid == 22 or sid == 18 then
--- 		pal(2, 4)
--- 		pal(8, 9)
--- 		pal(14, 2)
--- 		pal(10, 8)
--- 	end
--- 	if sid == 31 or sid == 23 then
--- 		pal(2, 1)
--- 	end
--- 	if sid == 7 or sid == 15 then
--- 		pal(5, 1)
--- 		if wtst == 1 then
--- 			pal(12, 1)
--- 		end
--- 		if wtst == 7 then
--- 			pal(2, 1)
--- 			pal(8, 2)
--- 		end
--- 		if wtst == 8 then
--- 			pal(2, 13)
--- 			pal(8, 14)
--- 		end
--- 		if wtst >= 9 then
--- 			pal(2, 12)
--- 			pal(8, 6)
--- 		end
--- 	--if wtst >= 10 then
--- 	--	pal(2, 6)
--- 	--	pal(8, 13)
--- 	--end
--- 	end
-pals={[21]={2,4,8,9,14,2,10,8},[22]={2,4,8,9,14,2,10,8},
-      [18]={2,4,8,9,14,2,10,8},[31]={2,1},[23]={2,1}}
-local p=pals[sid]
-if p then for i=1,#p,2 do pal(p[i],p[i+1]) end end
+	if sid == 21 or sid == 22 or sid == 18 then
+		pal(2, 4)
+		pal(8, 9)
+		pal(14, 2)
+		pal(10, 8)
+	end
+	if sid == 31 or sid == 23 then
+		pal(2, 1)
+	end
+	if sid == 7 or sid == 15 then
+		pal(5, 1)
+		if wtst == 1 then
+			pal(12, 1)
+		end
+		if wtst == 7 then
+			pal(2, 1)
+			pal(8, 2)
+		end
+		if wtst == 8 then
+			pal(2, 13)
+			pal(8, 14)
+		end
+		if wtst >= 9 then
+			pal(2, 12)
+			pal(8, 6)
+		end
+	--if wtst >= 10 then
+	--	pal(2, 6)
+	--	pal(8, 13)
+	--end
+	end
+-- pals={[21]={2,4,8,9,14,2,10,8},[22]={2,4,8,9,14,2,10,8},
+--       [18]={2,4,8,9,14,2,10,8},[31]={2,1},[23]={2,1}}
+-- local p=pals[sid]
+-- if p then for i=1,#p,2 do pal(p[i],p[i+1]) end end
 
 	local ox = 0
 	local oy = 0

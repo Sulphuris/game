@@ -56,6 +56,7 @@ ID_SQUIRREL = 20
 ID_RAT = 21
 ID_SAPLING_STORAGE = 22
 ID_MARK = 23
+ID_DEDIK = 24
 
 speakers = {}
 
@@ -135,6 +136,11 @@ end
 npcas[52] = function(x, y)
     SQUIRREL = npc_ctor(x, y, false, 52, 53, ID_SQUIRREL, true, {25, 26})
     return SQUIRREL
+end
+
+-- dedik
+npcas[50] = function(x, y)
+    return npc_ctor(x, y, false, 50, 51, ID_DEDIK, false, {32})
 end
 
 function npc_ctor(x, y, flp, sprite, talk_sprite, id, flippable, snd)
@@ -257,30 +263,30 @@ function _init()
 
 
     -- debug
-    lasttx = arrivelim
-    guide_declared = true
-    PARR = 1
-    player.x = 96 * 8
-    player.y = 41 * 8
-    player.rock = false
-    sfx(-1, 0)
-    wtst = 10
-    ssetup()
-    snowscene_played = true
-    mset(91, 27, 0)
-    mset(84, 29, 0)
-    post_snowflakes_beaver_talked = true
-    mayor_return_setup()
-	mrt_played = true
+--     lasttx = arrivelim
+--     guide_declared = true
+--     PARR = 1
+--     player.x = 7 * 8
+--     player.y = 25 * 8
+--     player.rock = false
+--     sfx(-1, 0)
+--     wtst = 10
+--     ssetup()
+--     snowscene_played = true
+--     mset(91, 27, 0)
+--     mset(84, 29, 0)
+--     post_snowflakes_beaver_talked = true
+--     mayor_return_setup()
+-- 	mrt_played = true
 -- 	post_cloud_cutscene_dialogues()
-    post_cloud_dialogues_squirrel_setup()
-    say(SQUIRREL, dialogue_squirrel_r21, function()
-        post_cloud_dialogues_setup()
-    end)
-    add_rat()
-    total_marks = 0
+--     post_cloud_dialogues_squirrel_setup()
+--     say(SQUIRREL, dialogue_squirrel_r21, function()
+--         post_cloud_dialogues_setup()
+--     end)
+--     add_rat()
+--     total_marks = 0
 --     la_fin()
-    --gamestate = 3
+--     gamestate = 3
     --cloud_cutscene_dialogues()
     -- end debug
 end

@@ -121,7 +121,7 @@ dialoguewolfs = {
 dialoguewolfs2 = {
  "investigation is underway,\nall suspects detained.",
 }
-dialoguewolfs = {
+dialoguewolfs_ssf = {
  "now we're guarding the box\nof seedlings.",
  "no one shall pass."
 }
@@ -223,7 +223,7 @@ dialoguesmartrock = {
  "the rock will now study\nliterature and cookery.",
 }
 dialogueverysmartrock = {
- "the rock studies hard.\ncafe's host is very proud of\nit.",
+ "the rock studies hard.\ncafe's host is very proud\nof it.",
 }
 
 dialoguemenu = {
@@ -424,8 +424,8 @@ dialoguem_r3 = {
 dialoguerabbit_r4 = {
  "what?",
 }
-dialoguem_r5 = {"when a cloud flies near the\nforest, first thing is sees\nis that scarecrow."}
-dialoguem_r6 = {"so the ones, you know, responsible for weather, get scared and the cloud flies somewhere else."}
+dialoguem_r5 = {"if you look at our forest\nfrom above, first thing you will notice\nis that scarecrow."}
+dialoguem_r6 = {"so the ones, you know,\nresponsible for weather, get scared and the cloud flies somewhere else."}
 dialoguem_r7 = {"must be a very convincing\nscarecrow, given that every\nsingle cloud avoided it so\nfar..."}
 dialogue_rabbit_r8 = {"holy cow are you serious?"}
 dialogue_redcloak_r8 = {"so what should we do?.. if\nthe trees are the\nproblem?.. in a forest?"}
@@ -534,18 +534,12 @@ dialoguerabbit_fin2 = {
     "although thinking about it,\nwe did plant them, but they\nwon't have time to grow\nbefore christmas!",
     "so who was that all for?"
 }
+dialoguerabbit_fin3 = {
+    "by the way, did i already tell you that i like your jacket?",
+}
 
 dialogueredcloak_fin = {
     "the snow might not manage\nto reach us before next\nyear, yet i feel so\nrelived now."
-}
-
-dialoguerabbit_fin_prc = {
-    "yeah",
-     "i can already picture\nmyself telling my\ngrandchildren:",
-     "\"back in year 27, we didn't\nget any snow because the\nmayor of our forest planted\ntrees of a different color-",
-     "arranged in the shape of a\nradiation hazard symbol,\nand the clouds were afraid\nof getting contaminated-",
-     "with radiation.\"",
-     --"damn the more i think about\nit the less sense it makes."
 }
 
 dialoguebeaver_fin = {
