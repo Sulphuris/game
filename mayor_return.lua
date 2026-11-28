@@ -49,6 +49,7 @@ end
 function post_stage_setup()
     if SSF then return end
     SSF = true
+    speakers[ID_GOVROCK] = nil
     add(npcs, {
         x = 87 * 8 + 4,
         y = 41 * 8,
@@ -143,6 +144,8 @@ end
 function post_cloud_dialogues_setup()
     say(MAYOR, dialoguem_r22, function()
         stage_scene_started = true
+        music(32)
+        playing_now = 32
         mset(101, 40)
         mset(102, 40)
         mset(106, 42)

@@ -28,7 +28,7 @@ function say(e, dial, aft, i, aft_penultimate)
 end
 
 dialoguem1 = {
- "oh for god's sake, why do i\nhave to talk to the press\nseparately instead of doing\nmy actual job?",
+ "oh for god's sake, why do i\nhave to talk to the press\nindividually instead of\ndoing my actual job?",
  "i'll just assign someone\nto... talk to you.",
  "i'd tell them that...\ntell them some anecdotes\nevery day, so they'll go\nentertain you.",
 }
@@ -424,8 +424,8 @@ dialoguem_r3 = {
 dialoguerabbit_r4 = {
  "what?",
 }
-dialoguem_r5 = {"if you look at our forest\nfrom above, first thing you will notice\nis that scarecrow."}
-dialoguem_r6 = {"so the ones, you know,\nresponsible for weather, get scared and the cloud flies somewhere else."}
+dialoguem_r5 = {"if you look at our forest\nfrom above, first thing\nyou will notice is\nthat scarecrow."}
+dialoguem_r6 = {"so the ones, you know,\nresponsible for weather,\nget scared and all the\nclouds fly somewhere else."}
 dialoguem_r7 = {"must be a very convincing\nscarecrow, given that every\nsingle cloud avoided it so\nfar..."}
 dialogue_rabbit_r8 = {"holy cow are you serious?"}
 dialogue_redcloak_r8 = {"so what should we do?.. if\nthe trees are the\nproblem?.. in a forest?"}
@@ -535,7 +535,7 @@ dialoguerabbit_fin2 = {
     "so who was that all for?"
 }
 dialoguerabbit_fin3 = {
-    "by the way, did i already tell you that i like your jacket?",
+    "by the way, did i already\ntell you that i like\nyour jacket?",
 }
 
 dialogueredcloak_fin = {

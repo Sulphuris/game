@@ -44,6 +44,7 @@ function update_water_treatments()
    col = 6 + rnd(2),
    rad = 3 + rnd(7)
   })
+  sfx(24)
   return
  end
  if updates % 50 == 0 then
@@ -72,6 +73,30 @@ teleportation_stage = 0
 function teleport_player(d)
  teleportation = d
  teleportation_stage = 0
+end
+
+playing_now = nil
+
+function music_of(sid)
+    if sid < 3 then return 63 end -- beginning is silent
+    if sid == 3 then return 18 end -- cafe
+    if sid == 8 then return 63 end -- dedik
+    if sid == 7 or sid == 15 then if no_cave_music and wtst < WT_FIN then return 63 else return 16 end end -- mountain cave
+    if sid == 6 or sid == 14 then return 62 end -- near the mountain
+    if sid == 24 then return 63 end -- unused house
+    if total_planted >= total_marks then return 40 end -- post planting music
+    if stage_scene_started then return 32 end -- planting music
+    if MRET then return 63 end
+    return 7
+end
+
+function update_music(sid)
+  local m = music_of(sid)
+  if playing_now != m then
+	music(-1, 1000)
+    music(m)
+    playing_now = m
+  end
 end
 
 steps = 0
@@ -124,6 +149,8 @@ function player_ctrl()
  local my = flr(cy/128)*16
 
  local sid = (mx/16) + my/2;
+
+ update_music(sid)
 
  x = player.x
  y = player.y
@@ -728,8 +755,10 @@ speakers[ID_SHROOM] = function(e)
  say(e, dial)
 end
 
+no_cave_music = false
 speakers[ID_WATERTREATMENTS] = function(e)
  if player.rock then
+  no_cave_music = true
   say(e, dialoguewatertreatments, function()
    player.rock = false
    sfx(23)
@@ -839,48 +868,45 @@ end
 
 function hint()
     local is = "i see... i see..."
-    if total_planted >= total_marks  then
-        if RAT.e == 0 then
-            return {is, "go right, right, the mountain ahead.", "or right just once, the celebration you deserve.", "take any road you want."}
+    if total_planted >= total_marks then
+        if RAT.int == 0 then
+            return {is, "go right, right, the\nmountain ahead.", "or right just once, to the\ncelebration you deserve.", "take any road you want."}
         else
-            return {"phew... enough of these predictions.", "my horizon is limited to this year.", "what will happen next... is yet to be determined.", "...", "it’s tough having a birthday on the same day as christmas."}
+            return {"phew... enough of these\npredictions.", "my horizon is limited\nto this year.", "what will happen next...\nis yet to be determined.", "...", "it's tough having a birthday\non the same day as christmas."}
         end
         end
     if mrt_played then
-        return {is, "master finding red crosses and you can have your celebration.", "it's not a secret to anyone."}
+        return {is, "master finding red crosses\nand you can have your\ncelebration.", "it's not a secret to\nanyone."}
         end
     if MRET then
-        return {is, "meet the young man at the stage.", "the whole forest knows about this."}
+        return {is, "meet the young man at the\nstage.", "the whole forest knows\nabout this."}
         end
     if post_snowflakes_beaver_talked then
-        return {is, "meet the young man at the lake.", "there is only one road."}
-        end
-    if post_snowflakes_beaver_talked then
-        return {is, "meet the young man at the lake.", "there is only one road."}
+        return {is, "meet the young man at the\nlake.", "the secret is in yellow\ntrees.", "there is only one road."}
         end
     if snowscene_played then
         return {is, "every road leads to a tree.", "take any road you want."}
         end
     if player.rock then
-        return {is, "show this to the cafe's host.", "it's a secret to everybody."}
+        return {is, "show this to the cafe's\nhost.", "it's a secret to everybody."}
         end
     if mget(91, 27) != 41 then
-        return {is, "snow likes fog.", "secret is in water procedures.", "show this to the river."}
+        return {is, "snow likes fog.", "secret is in water\ntreatments.", "show this to the river."}
         end
-    return {is, "go right, right, the mountain ahead.", "secret is in the old rocks.", "take any road you want."}
+    return {is, "go right, right, the\nmountain ahead.", "secret is in the old rocks.", "take any road you want."}
 end
 
 speakers[ID_DEDIK] = function(e)
- local dial = {"no, i wear triangle hat not because i'm a wizard.", "it's just my birthday!"}
+ local dial = {"no, i wear triangle hat not\nbecause i'm a wizard.", "it's just my birthday!"}
  if e.int == 1 then
-     dial = {"i see... i see... you're walking...", "walking through a dark forest...", "and you get lost! oh, the horror!",
-     "i can't watch, this is too much for me.", "if you reach this part, please come here! and i will try to enlighten your path."}
+     dial = {"i see... i see... you're\nwalking...", "walking through a dark\nforest...", "and you get lost!\noh, the horror!",
+     "i can't watch, this is too\nmuch for me...", "if you reach this part,\nplease come here! and i\nwill try to enlighten your\npath."}
  elseif e.int > 1 then
     dial = hint()
  else
   say(e, dial, function()
       sfx(33)
-        say(e, "but, that doesn't mean that i can't see the future.")
+      say(e, {"but, that doesn't mean that\ni can't see the future.", "after all, isn't it the\nmain purpose of a human\nbrain?"})
   end)
   return
  end

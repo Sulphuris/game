@@ -286,6 +286,7 @@ function drawmap(x, y)
 			if not snowscene_played and wtst >= WT_FIN then
 				snowscene_played = true
 				gamestate = 2
+	            music(-1, 1000)
 			end
 			sfx(21)
 			teleportation = nil

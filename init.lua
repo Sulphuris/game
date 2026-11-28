@@ -294,7 +294,7 @@ end
 function add_rat()
     local rx = 109
     local ry = 12
-    add(npcs, {
+    RAT = {
         x = rx * 8,
         y = ry * 8,
         flp = false,
@@ -305,6 +305,7 @@ function add_rat()
         flippable = true,
         snd = {29},
         int = 0 -- interaction count
-    })
+    }
+    add(npcs, RAT)
     mset(rx, ry, solidbg)
 end
