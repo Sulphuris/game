@@ -57,9 +57,11 @@ function drawbegin()
     --drawtree(81, 51)
     drawtree(30, 117)
 
-    if movstart == 0
+--     if movstart == 0
+    if lasttx < 30
     and flr(updates/20) % 2 == 0
     and updates > 120
+    and speech == ""
     then
         rectfill(56, 40, 72, 56, 13)
         rect(56, 40, 72, 56, 1)
@@ -113,7 +115,8 @@ function pltctrlbegin()
     if speedmod >= 3 then
         return
     end
-    if btn(➡️) then
+-- btn(➡️)
+    if btn() > 0 and speech == "" then
         speedmod += 0.01
         if updates % flr(10/speedmod) == 0 then
             sfx(0)

@@ -17,6 +17,8 @@ end
 
 function la_fin()
     gamestate = 4
+    music(42)
+    playing_now = 42
     say({snd = {63}}, {
         "and they were 4 minutes\nlate.",
         "after 10 more minutes, wolf\nclimbed up a christmas tree\nto adjust the top.",
@@ -36,6 +38,8 @@ function la_fin()
         "the end."})
 end
 
+do_not_update_music = false
+
 function last_dialogue()
     HEDGEHOG.flp = true
     say(BEAVER, dialoguebeaver_fin, function()
@@ -46,6 +50,8 @@ function last_dialogue()
                         say(HEDGEHOG, dialoguehedgehog_fin2, function()
                             MAYOR.flp = true
                             say(BEAVER, dialoguebeaver_fin4, function()
+	                            music(-1, 5000)
+	                            do_not_update_music = true
                                 say(HEDGEHOG, dialoguehedgehog_fin3, function()
                                     HEDGEHOG.flp = false
                                     say(MAYOR, {

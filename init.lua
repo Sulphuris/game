@@ -237,29 +237,32 @@ function _init()
         end
     end
 
-    add(npcs, {
-        x = 54 * 8,
-        y = 11 * 8,
-        flp = false,
-        talks = false,
-        sprite = 77,
-        talk_sprite = 77,
-        id = ID_MENU,
-        flippable = false,
-        int = 0 -- interaction count
-    })
+--     add(npcs, {
+--         x = 54 * 8,
+--         y = 11 * 8,
+--         flp = false,
+--         talks = false,
+--         sprite = 77,
+--         talk_sprite = 77,
+--         id = ID_MENU,
+--         flippable = false,
+--         int = 0 -- interaction count
+--     })
 
-    add(npcs, {
-        x = 91 * 8,
-        y = 27 * 8,
-        flp = false,
-        talks = false,
-        sprite = 48,
-        talk_sprite = 48,
-        id = ID_ROCKNEST,
-        flippable = false,
-        int = 0 -- interaction count
-    })
+    add(npcs, npc_ctor(54, 11, false, 77, 77, ID_MENU, false))
+
+--     add(npcs, {
+--         x = 91 * 8,
+--         y = 27 * 8,
+--         flp = false,
+--         talks = false,
+--         sprite = 48,
+--         talk_sprite = 48,
+--         id = ID_ROCKNEST,
+--         flippable = false,
+--         int = 0 -- interaction count
+--     })
+    add(npcs, npc_ctor(91, 27, false, 48, 48, ID_ROCKNEST, false))
 
 
     -- debug
@@ -289,6 +292,10 @@ function _init()
 --     gamestate = 3
     --cloud_cutscene_dialogues()
     -- end debug
+
+    say({snd = {63}}, {
+            "you were out sledding when,\nall of a sudden, you\nnoticed a suspiciously dark\narea on the snowy horizon.",
+            "you decided to\ninvestigate..."})
 end
 
 function add_rat()

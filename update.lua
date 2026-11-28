@@ -1,6 +1,10 @@
 function _update()
  if gamestate == 0 then
   pltctrlbegin()
+  if speech == "" then
+  elseif btnp(🅾️) then
+   speech_press_c()
+  end
  elseif gamestate == 1 then
   if PARR == 1 then
    player_ctrl()
@@ -91,6 +95,7 @@ function music_of(sid)
 end
 
 function update_music(sid)
+  if do_not_update_music then return end
   local m = music_of(sid)
   if playing_now != m then
 	music(-1, 1000)

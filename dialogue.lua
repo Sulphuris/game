@@ -106,7 +106,7 @@ dialoguem5 = {
 
 
 dialogueguide = {
- "use 'c' to interact with\nstuff in front of you.",
+ "use 'c'/🅾️ to interact with\nstuff in front of you.",
 }
 dialoguesled = {
  "your sled stopped in shock\nat the sight of a clearing\nwithout snow.",
