@@ -38,7 +38,7 @@ function la_fin()
         "the end."})
 end
 
-do_not_update_music = false
+-- do_not_update_music = false
 
 function last_dialogue()
     HEDGEHOG.flp = true
@@ -51,7 +51,7 @@ function last_dialogue()
                             MAYOR.flp = true
                             say(BEAVER, dialoguebeaver_fin4, function()
 	                            music(-1, 5000)
-	                            do_not_update_music = true
+-- 	                            do_not_update_music = true
                                 say(HEDGEHOG, dialoguehedgehog_fin3, function()
                                     HEDGEHOG.flp = false
                                     say(MAYOR, {

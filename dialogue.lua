@@ -243,7 +243,7 @@ dialoguerocknest = {
 }
 
 dialoguerockstopper = {
- "you have a strong feeling\nthat you will need this\nlast rock in whatever is\nahead."
+ "you have a strong feeling\nthat you will need this\nlast rock in whatever is\non the right."
 }
 
 -- triangle rocks field

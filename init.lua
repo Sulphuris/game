@@ -18,10 +18,7 @@
 --     sec = 2,
 -- }
 
-height = 512
-width = 512
-
-solidbg = 48
+function ei(x, a) return x * 8 + (a or 0) end
 
 left = 0
 up = 1
@@ -57,6 +54,36 @@ ID_RAT = 21
 ID_SAPLING_STORAGE = 22
 ID_MARK = 23
 ID_DEDIK = 24
+
+function npc_ctor(x, y, flp, sprite, talk_sprite, id, flippable, snd)
+    return {
+        x = ei(x),
+        y = ei(y),
+        flp = flp,
+        talks = false,
+        sprite = sprite,
+        talk_sprite = talk_sprite,
+        id = id,
+        flippable = flippable,
+        snd = snd,
+        int = 0 -- interaction count
+    }
+end
+
+GOVROCK = npc_ctor(87, 40, false, 43, 43, ID_GOVROCK, false)
+GOVROCK.x += 5
+GOVROCK.y += 1
+-- GOVROCK = {
+--  x = ei(87, 5),
+--  y = ei(40, 1),
+--  flp = false,
+--  talks = false,
+--  sprite = 43,
+--  talk_sprite = 43,
+--  id = ID_GOVROCK,
+--  flippable = false,
+--  int = 0 -- interaction count
+-- }
 
 speakers = {}
 
@@ -143,19 +170,14 @@ npcas[50] = function(x, y)
     return npc_ctor(x, y, false, 50, 51, ID_DEDIK, false, {32})
 end
 
-function npc_ctor(x, y, flp, sprite, talk_sprite, id, flippable, snd)
-    return {
-        x = x * 8,
-        y = y * 8,
-        flp = flp,
-        talks = false,
-        sprite = sprite,
-        talk_sprite = talk_sprite,
-        id = id,
-        flippable = flippable,
-        snd = snd,
-        int = 0 -- interaction count
-    }
+
+function dor(x, y, dx, dy)
+    add(doors, {
+        x = x,
+        y = y,
+        dx = dx,
+        dy = dy,
+    })
 end
 
 function _init()
@@ -179,58 +201,43 @@ function _init()
     sfx(3, 0)
 
     -- cafe doors
-    add(doors, {
-        x = 53 * 8,
-        y = 23 * 8 + 2,
-        dx = 53 * 8,
-        dy = 12 * 8,
-    })
-    add(doors, {
-        dx = 53 * 8,
-        dy = 24 * 8,
-        x = 53 * 8,
-        y = 13 * 8 + 6,
-    })
+    dor(ei(53), ei(23, 2), ei(53), ei(12))
+    dor(ei(53),ei(13, 6), ei(53), ei(24))
 
     -- mountain cave doors
-    add(doors, {
-        x = 103 * 8,
-        y = 5 * 8 + 2,
-        dx = 119 * 8,
-        dy = 4 * 8,
-    })
-    add(doors, {
-        dx = 103 * 8,
-        dy = 6 * 8,
-        x = 119 * 8,
-        y = 3 * 8 + 2,
-    })
+    dor(ei(103),ei(5, 2),ei(119),ei(4))
+    dor(
+        ei(119),
+        ei(3, 2),
+        ei(103),
+        ei(6)
+    )
 
     -- regular cave doors
-    add(doors, {
-        x = 7 * 8,
-        y = 33 * 8 + 2,
-        dx = 7 * 8,
-        dy = 28 * 8,
-    })
-    add(doors, {
-        dx = 7 * 8,
-        dy = 34 * 8,
-        x = 7 * 8,
-        y = 29 * 8 + 2,
-    })
+    dor(
+        ei(7),
+        ei(33, 2),
+        ei(7),
+        ei(28)
+    )
+    dor(
+        ei(7),
+        ei(29, 2),
+        ei(7),
+        ei(34)
+    )
 
     --poke(0x5f34, 2)
 
 
-    for x = 0, width do
-        for y = 0, height do
+    for x = 0, 512 do
+        for y = 0, 512 do
             local til = mget(x, y)
             --mset(x, y, 49)
             npca = npcas[til]
             if npca != nil then
                 if til != 80 then
-                 mset(x, y, solidbg)
+                 mset(x, y, 48)
                 end
                 add(npcs, npca(x, y))
             end
@@ -301,18 +308,19 @@ end
 function add_rat()
     local rx = 109
     local ry = 12
-    RAT = {
-        x = rx * 8,
-        y = ry * 8,
-        flp = false,
-        talks = false,
-        sprite = 7,
-        talk_sprite = 8,
-        id = ID_RAT,
-        flippable = true,
-        snd = {29},
-        int = 0 -- interaction count
-    }
+    RAT = npc_ctor(rx, ry, false, 7, 8, ID_RAT, true, {29})
+--     RAT = {
+--         x = rx * 8,
+--         y = ry * 8,
+--         flp = false,
+--         talks = false,
+--         sprite = 7,
+--         talk_sprite = 8,
+--         id = ID_RAT,
+--         flippable = true,
+--         snd = {29},
+--         int = 0 -- interaction count
+--     }
     add(npcs, RAT)
-    mset(rx, ry, solidbg)
+    mset(rx, ry, 48)
 end

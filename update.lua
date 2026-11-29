@@ -1,10 +1,6 @@
 function _update()
  if gamestate == 0 then
   pltctrlbegin()
-  if speech == "" then
-  elseif btnp(🅾️) then
-   speech_press_c()
-  end
  elseif gamestate == 1 then
   if PARR == 1 then
    player_ctrl()
@@ -13,10 +9,11 @@ function _update()
  elseif gamestate == 2 then
   updatesnowflakes()
  elseif gamestate >= 3 then
-  if speech == "" then
-  elseif btnp(🅾️) then
-   speech_press_c()
-  end
+
+ end
+ if speech == "" then
+ elseif btnp(🅾️) and gamestate != 1 then
+  speech_press_c()
  end
 
 
@@ -43,8 +40,8 @@ function update_water_treatments()
  if wtst == 0 or sid != 15 then return end
  if wtst >= WT_FIN and updates % 10 == 0 then
   add(particles, {
-   x = (4 + rnd(7)) * 8,
-   y = (8 + rnd(6)) * 8,
+   x = ei(4 + rnd(7)),
+   y = ei(8 + rnd(6)),
    col = 6 + rnd(2),
    rad = 3 + rnd(7)
   })
@@ -95,7 +92,7 @@ function music_of(sid)
 end
 
 function update_music(sid)
-  if do_not_update_music then return end
+--   if do_not_update_music then return end
   local m = music_of(sid)
   if playing_now != m then
 	music(-1, 1000)
@@ -115,7 +112,7 @@ function player_ctrl()
 
  if MWALK then
   MAYOR.x -= 1.8
-  if MAYOR.x < 30*8 then
+  if MAYOR.x < ei(30) then
    MWALK = false
    mayor_return_setup()
   end
@@ -170,14 +167,14 @@ function player_ctrl()
      fin_setup()
  end
 
- local mv = false;
+ local mvx, mvy, noalign = false, false, false;
  if speech == "" then
   if btn(➡️) then
    player.flp = false
    player.dir = right
    if colch(x+1, y) then
     x += 1
-    mv = true
+    mvx = true
    end
   end
 
@@ -186,7 +183,7 @@ function player_ctrl()
    player.dir = left
    if colch(x-1, y) and x > 0 then
     x -= 1
-    mv = true
+    mvx = true
    end
   end
 
@@ -194,7 +191,7 @@ function player_ctrl()
    player.dir = down
    if colch(x, y+1) then
     y += 1
-    mv = true
+    mvy = true
    end
   end
 
@@ -202,25 +199,34 @@ function player_ctrl()
    player.dir = up
    if colch(x, y-1) then
     y -= 1
-    mv = true
+    mvy = true
    end
   end
 
+
   for s in all(stoppers) do
-   if s.x >= x and s.x <= x + 8 and s.y >= y and s.y <= y + 8 then
-    local ret = s.act(s)
-    if ret then
+   if s.x+3 >= x and s.x-3 <= x + 8 and s.y+3 >= y and s.y-3 <= y + 8 then
+    if s.act(s) then
      x = player.x
      y = player.y
-     mv = false
+     mvx = false
+     mvy = false
+     noalign = true
     end
    end
   end
 
+  function natural_align4(x) return flr(x/4 + 0.5) * 4 end
+  player.moving = mvx or mvy
+  if player.moving then steps += 1 end
+  if not (mvx or noalign) then
+        x = natural_align4(x)
+  end
+  if not (mvy or noalign) then
+        y = natural_align4(y)
+  end
   player.x = x
   player.y = y
-  player.moving = mv
-  if mv then steps += 1 end
 
   tp = false
   for d in all(doors) do
@@ -356,17 +362,7 @@ speakers[ID_WOLF1] = function(e)
    player.rock = false
    sfx(23)
    govblocked = true
-   add(npcs, {
-    x = 87 * 8 + 5,
-    y = 40 * 8 + 1,
-    flp = false,
-    talks = false,
-    sprite = 43,
-    talk_sprite = 43,
-    id = ID_GOVROCK,
-    flippable = false,
-    int = 0 -- interaction count
-   })
+   add(npcs, GOVROCK)
   end)
   return
  end
@@ -646,17 +642,20 @@ speakers[ID_HOST] = function(e)
    player.rock = false
    sfx(23)
    hostsatisfied = true
-   add(npcs, {
-    x = 59 * 8 + 1,
-    y = 4 * 8,
-    flp = false,
-    talks = false,
-    sprite = 43,
-    talk_sprite = 43,
-    id = ID_SMARTROCK,
-    flippable = false,
-    int = 0 -- interaction count
-   })
+--    add(npcs, {
+--     x = 59 * 8 + 1,
+--     y = 4 * 8,
+--     flp = false,
+--     talks = false,
+--     sprite = 43,
+--     talk_sprite = 43,
+--     id = ID_SMARTROCK,
+--     flippable = false,
+--     int = 0 -- interaction count
+--    })
+    local r = npc_ctor(59, 4, false, 43, 43, ID_SMARTROCK, false)
+    r.x += 1
+    add(npcs, r)
   end)
   return
  end
@@ -706,18 +705,19 @@ speakers[ID_ROCKNEST] = function(e)
     local sact = function(e)
      if player.rock then
       say(e, dialoguerockstopper)
+      player.flp = false
       return true
      end
      return false
     end
     add(stoppers, {
-     x = 91 * 8,
-     y = 21 * 8,
+     x = ei(91),
+     y = ei(21),
      act = sact
     })
     add(stoppers, {
-     x = 84 * 8,
-     y = 29 * 8,
+     x = ei(84),
+     y = ei(29),
      act = sact
     })
    end
@@ -877,7 +877,7 @@ function hint()
         if RAT.int == 0 then
             return {is, "go right, right, the\nmountain ahead.", "or right just once, to the\ncelebration you deserve.", "take any road you want."}
         else
-            return {"phew... enough of these\npredictions.", "my horizon is limited\nto this year.", "what will happen next...\nis yet to be determined.", "...", "it's tough having a birthday\non the same day as christmas."}
+            return {"phew... enough of these\npredictions.", "my horizon is limited\nto this year.", "what will happen next...\nis yet to be determined.", "...", "it's tough having a\nbirthday on the same day\nas christmas."}
         end
         end
     if mrt_played then
@@ -927,10 +927,10 @@ end
 
 -- collision check
 function colch(x, y)
- local ul = mget(x/8,(y+3)/8)
- local ur = mget((x+7)/8,(y+3)/8)
- local dl = mget(x/8,y/8+1)
- local dr = mget((x+7)/8,y/8+1)
+ local ul = mget(x/8,(y+4)/8)
+ local ur = mget((x+7)/8,(y+4)/8)
+ local dl = mget(x/8,(y+7)/8)
+ local dr = mget((x+7)/8,(y+7)/8)
  ul = fget(ul, 7)
  ur = fget(ur, 7)
  dl = fget(dl, 7)

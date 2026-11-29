@@ -6,7 +6,7 @@ function _draw()
 	elseif gamestate == 1 then
 		drawmap(player.x, player.y)
 	elseif gamestate == 2 then
-		drawmap(71 * 8, 40 * 8)
+		drawmap(ei(71), ei(40))
 		drawsnowflakes()
 	-- snowflakes scene
 	elseif gamestate == 3 then
@@ -91,8 +91,8 @@ function drawmap(x, y)
 			local ax = tx+mx
 			local ay = ty+my
 			local tile = mget(ax, ay)
-			local tx8 = tx*8 + ox
-			local ty8 = ty*8 + oy
+			local tx8 = ei(tx) + ox
+			local ty8 = ei(ty) + oy
 			if fget(tile,6) then
 				local above = mget(ax, ay-1)
 				local l = mget(ax-1, ay)
@@ -128,7 +128,7 @@ function drawmap(x, y)
 				pset(tx8 + 2 + cbase, ty8 + 3 + cbase, 9)
 			end
 			if tile == 45 and star_even then
-				pset(tx8 + 2, ty*8, 9)
+				pset(tx8 + 2, ei(ty), 9)
 				pset(tx8, ty8 + 2, 9)
 				pset(tx8 + 4, ty8 + 2, 9)
 				pset(tx8 + 2, ty8 + 4, 9)
@@ -143,9 +143,9 @@ function drawmap(x, y)
 		if e.talk_sprite != nil and e.talks and flr(updates/4) % 2 == 0 then
 		ns = e.talk_sprite
 		end
-		local ey = e.y - my * 8
+		local ey = e.y - ei(my)
+		local offset = max(sin((updates + e.x*3.2 + e.y*5.3)/20)*6, 0)
 		if jumping then
-			local offset = max(sin((updates + e.x*3.2 + e.y*5.3)/20)*6, 0)
 			if e.lastjmp == nil and offset != 0 then
 				offset = 0
 			else
@@ -153,32 +153,32 @@ function drawmap(x, y)
 			end
 			ey -= offset
 		elseif e.lastjmp != nil then
-			local offset = max(sin((updates + e.x*3.2 + e.y*5.3)/20)*6, 0)
 			if offset == 0 then e.lastjmp = nil end
 			ey -= offset
 		end
-		spr(ns, e.x-mx*8 + ox, ey + oy,
+		spr(ns, e.x-ei(mx, -ox), ey + oy,
 			1, 1, e.flp)
 	end
 
 
 	if sid == 20 then
-		local bx1 = 7 * 8
+		local bx1 = 56
 		for i = 4, 12 do
 			local col = 4
 			if i > 9 then
 				col = 2
 			end
-			line(bx1 + 8, 3 * 8, bx1 + i, bx1, col)
+			line(bx1 + 8, 24, bx1 + i, bx1, col)
 		end
 		local k = -1
 		for i = 0, 5 do
 			local I = i * 4
-			line(bx1 + 8 - i/3, 3 * 8 + I, bx1 - 4 - i/2 - k, 4 * 8 + I, 11)
-			line(bx1 + 8 + i/3, 3 * 8 + I, bx1 + 8 + 12 + i/2 + k, 4 * 8 + I, 11)
+			local xt1, xt2, I32, I24 = bx1 - 4 - i/2 - k, bx1 + 20 + i/2 + k, 32 + I, 24 + I
+			line(bx1 + 8 - i/3, I24, xt1, I32, 11)
+			line(bx1 + 8 + i/3, I24, xt2, I32, 11)
 
-			line(bx1 + 8 - i/3, 3 * 8 + I + 1, bx1 - 4 - i/2 - k, 4 * 8 + I + 1, 3)
-			line(bx1 + 8 + i/3, 3 * 8 + I + 1, bx1 + 8 + 12 + i/2 + k, 4 * 8 + I + 1, 3)
+			line(bx1 + 8 - i/3, I24 + 1, xt1, I32 + 1, 3)
+			line(bx1 + 8 + i/3, I24 + 1, xt2, I32 + 1, 3)
 			k += 1
 			if i % 2 == 0 then
 				k = 0
@@ -240,16 +240,16 @@ function drawmap(x, y)
 				lasttx += 1
 				xx = 30
 			else
-				local npc = {
-					x = 30,
-					y = 60,
-					flp = false,
-					talks = false,
-					int = 0,
-					id = 2,
-					sprite = 15
-				}
-				add(npcs, npc)
+-- 				local npc = {
+-- 					x = 30,
+-- 					y = 60,
+-- 					flp = false,
+-- 					talks = false,
+-- 					int = 0,
+-- 					id = ID_SLED,
+-- 					sprite = 15
+-- 				}
+				add(npcs, npc_ctor(30/8, 60/8, false, 15, 15, ID_SLED, false))
 				PARR = 1
 				sfx(2)
 				return

@@ -1,8 +1,8 @@
 function mayor_return_setup()
 	MRET = true
 	MAYOR.talks = false
-	MAYOR.x = 103 * 8 + 4
-	MAYOR.y = 35 * 8 - 1
+	MAYOR.x = ei(103, 4)
+	MAYOR.y = ei(35, -1)
 
 	movenpc(BEAVER, 101, 40, false)
 	movenpc(HEDGEHOG, 102, 40, false)
@@ -16,6 +16,7 @@ end
 show_scarecrow = false
 
 function task_goto(x, y, aft, freq)
+    local x, y = ei(x), ei(y)
     return {
         act = function(e)
             if e.x < x then
@@ -49,20 +50,25 @@ end
 function post_stage_setup()
     if SSF then return end
     SSF = true
-    speakers[ID_GOVROCK] = nil
-    add(npcs, {
-        x = 87 * 8 + 4,
-        y = 41 * 8,
-        flp = false,
-        talks = false,
-        sprite = 125,
-        talk_sprite = 125,
-        id = ID_SAPLING_STORAGE,
-        flippable = false,
-        int = 0 -- interaction count
-    })
-    mset(88, 41, solidbg)
-    mset(87, 41, solidbg)
+--     speakers[ID_GOVROCK] = nil
+--     add(npcs, {
+--         x = ei(87, 4),
+--         y = ei(41),
+--         flp = false,
+--         talks = false,
+--         sprite = 125,
+--         talk_sprite = 125,
+--         id = ID_SAPLING_STORAGE,
+--         flippable = false,
+--         int = 0 -- interaction count
+--     })
+    local stor = npc_ctor(87, 41, false, 125, 125, ID_SAPLING_STORAGE, false)
+    add(npcs, stor)
+    stor.x += 4
+--     del(npcs, GOVROCK)
+    GOVROCK.y = -16
+    mset(88, 41, 48)
+    mset(87, 41, 48)
     movenpc(SQUIRREL, 89, 41)
     movenpc(MAYOR, 106, 49)
     movenpc(RED_CLOAK, 107, 50)
@@ -111,8 +117,8 @@ end
 
 function cool_seedling(x, y)
     add(npcs, {
-        x = x * 8,
-        y = y * 8,
+        x = ei(x),
+        y = ei(y),
         flp = false,
         talks = false,
         sprite = 124,
@@ -128,14 +134,15 @@ total_marks = 9
 total_planted = 0
 
 function mp(x,y,s)
- add(npcs,{x=x*8,y=y*8,flp=false,talks=false,sprite=s or 114,
-           talk_sprite=s or 114,id=ID_MARK,flippable=false,int=0})
+ add(npcs,npc_ctor(x, y, false, s or 114, s or 114, ID_MARK, false))
+--  add(npcs,{x=e(x),y=e(y),flp=false,talks=false,sprite=s or 114,
+--            talk_sprite=s or 114,id=ID_MARK,flippable=false,int=0})
 end
 
 function post_cloud_dialogues_squirrel_setup()
     mset(106, 40, 0)
-    SQUIRREL.task = task_goto(SQUIRREL.x - 16, SQUIRREL.y, function(e)
-        return task_goto(e.x, e.y + 64, function()
+    SQUIRREL.task = task_goto(flr(SQUIRREL.x/8) - 2, flr(SQUIRREL.y/8), function(e)
+        return task_goto(flr(e.x/8), flr(e.y/8) + 8, function()
             e.x = -16
         end, 2)
     end, 2)
@@ -155,24 +162,24 @@ function post_cloud_dialogues_setup()
 
         -- wolfs
         ntw = function(e)
-            return task_goto(99*8, 44*8, function(e)
-                return task_goto(99*8, 40*8, function(e)
-                    return task_goto(94*8, 40*8, function(e)
+            return task_goto((99), (44), function(e)
+                return task_goto((99), (40), function(e)
+                    return task_goto((94), 40, function(e)
                         movenpc(WOLF1, 83, 43)
                         movenpc(WOLF2, 92, 43)
                     end)
                 end)
             end)
         end
-        WOLF1.task = task_goto(WOLF1.x + 16, WOLF1.y, ntw)
-        WOLF2.task = task_goto(WOLF2.x - 16, WOLF2.y, ntw)
+        WOLF1.task = task_goto(flr(WOLF1.x/8) + 2, flr(WOLF1.y/8), ntw)
+        WOLF2.task = task_goto(flr(WOLF2.x/8) - 2, flr(WOLF2.y/8), ntw)
 
-        MAYOR.task = task_goto(109*8, 35*8, function(e)
-            return task_goto(109*8, 42*8, function(e)
-                return task_goto(109*8, 42*8, function(e)
-                    return task_goto(107*8, 42*8, function(e)
-                        local t = task_goto(104*8, 42*8, function(e)
-                            return task_goto(104*8, 49*8)
+        MAYOR.task = task_goto(109, 35, function(e)
+            return task_goto(109, 42, function(e)
+                return task_goto(109, 42, function(e)
+                    return task_goto(107, 42, function(e)
+                        local t = task_goto(104, 42, function(e)
+                            return task_goto(104, 49)
                         end)
                         RED_CLOAK.task = t
                         return t
@@ -181,23 +188,23 @@ function post_cloud_dialogues_setup()
             end)
         end)
 
-        RABBIT.task = task_goto(RABBIT.x + 16, RABBIT.y, function(e)
-            return task_goto(103*8, 48*8, function(e)
+        RABBIT.task = task_goto(flr(RABBIT.x/8) + 2, flr(RABBIT.y/8), function(e)
+            return task_goto(103, 48, function(e)
                 return nil
             end)
         end)
 
-        BEAVER.task = task_goto(95*8, 40*8, function(e)
+        BEAVER.task = task_goto(95, 40, function(e)
             HEDGEHOG.flp = true
-            return task_goto(100*8, 40*8, function(e)
-                return task_goto(100*8, 38*8, function(e)
+            return task_goto(100, 40, function(e)
+                return task_goto(100, 38, function(e)
                     HEDGEHOG.flp = false
-                    return task_goto(103*8, 38*8, function(e)
+                    return task_goto(103, 38, function(e)
                         HEDGEHOG.flp = true
-                        return task_goto(103*8, 40*8, function(e)
-                            local t = task_goto(99*8, 40*8, function(e)
+                        return task_goto(103, 40, function(e)
+                            local t = task_goto(99, 40, function(e)
                                 HEDGEHOG.flp = false
-                                return task_goto(95*8, 40*8, function(e)
+                                return task_goto(95, 40, function(e)
                                     HEDGEHOG.flippable = true
                                     HEDGEHOG.flp = false
                                     if e == BEAVER then post_stage_setup() end
@@ -319,8 +326,8 @@ function drawcloudscene()
 		ovalfill(10, 90, 128-10, 128-10, 3)
 
 		ovalfill(30, 90, 128-30, 128-30, 4)
-		ovalfill(20, 110-5, 128-70, 128-7-5, 4)
-		ovalfill(128-50, 110-5, 128-20, 128-7-5, 4)
+		ovalfill(20, 110-5, 128-70, 116, 4)
+		ovalfill(128-50, 110-5, 128-20, 116, 4)
 
 		if caaaa then
 			if updates%10 == 0 then

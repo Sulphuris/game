@@ -10,9 +10,9 @@ su = 0
 
 function movenpc(npc, x, y, flp)
 	mset(flr((npc.x + 4)/8), flr((npc.y + 4)/8), 0)
-	mset(x, y, solidbg)
-	npc.x = x * 8
-	npc.y = y * 8
+	mset(x, y, 48)
+	npc.x = ei(x)
+	npc.y = ei(y)
 	if flp != nil then
 		npc.flp = flp
 	end
@@ -21,7 +21,7 @@ end
 
 snow = 0
 jumping = false
-SN_FIN = 500
+SN_FIN = 300
 music_stopped = false
 
 function ssetup()
@@ -84,11 +84,7 @@ function updatesnowflakes()
 		snow = 0
 		dissapointment()
 	end
-	if speech == "" then
-	elseif btnp(🅾️) then
-		speech_press_c()
-	end
-	su += 1
+    su += 1
 
 	local forremoval = {}
 	local i = 1
@@ -110,6 +106,6 @@ function updatesnowflakes()
 			y = 0,
 			vx = 0
 		}) end
-		snow += 1
+		if jumping or snow >= SN_FIN then snow += 1 end
 	end
 end
